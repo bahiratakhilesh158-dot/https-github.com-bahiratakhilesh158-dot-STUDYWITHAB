@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPPU TE Computer Engineering — Semester VI Study Hub (2024 Pattern)</title>
+  <meta name="description" content="Complete offline-ready interactive study hub exclusively for SPPU Third Year Computer Engineering Semester VI (2024 Pattern, AY 2026-27) with per-topic YouTube video links, PPT slides, progress tracker, electives filter, labs, and SGPA estimator." />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #3730a3;
+      --accent-2: #4f46e5;
+      --accent-bg: #eef2ff;
+      --accent-border: #c7d2fe;
+      --yt-bg: #fef2f2;
+      --yt-text: #b91c1c;
+      --yt-border: #fecaca;
+      --ppt-bg: #fff7ed;
+      --ppt-text: #c2410c;
+      --ppt-border: #fed7aa;
+      --sl-bg: #ecfeff;
+      --sl-text: #0e7490;
+      --sl-border: #a5f3fc;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --warn-bg: #fefce8;
+      --warn-text: #854d0e;
+      --warn-border: #fef08a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --sidebar-w: 278px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #818cf8;
+      --accent-2: #6366f1;
+      --accent-bg: rgba(99, 102, 241, 0.16);
+      --accent-border: rgba(129, 140, 248, 0.35);
+      --yt-bg: rgba(239, 68, 68, 0.14);
+      --yt-text: #fca5a5;
+      --yt-border: rgba(248, 113, 113, 0.3);
+      --ppt-bg: rgba(249, 115, 22, 0.14);
+      --ppt-text: #fdba74;
+      --ppt-border: rgba(251, 146, 60, 0.3);
+      --sl-bg: rgba(6, 182, 212, 0.14);
+      --sl-text: #67e8f9;
+      --sl-border: rgba(34, 211, 238, 0.3);
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.12);
+      --ok-border: rgba(74, 222, 128, 0.28);
+      --warn-bg: rgba(234, 179, 8, 0.12);
+      --warn-text: #fde047;
+      --warn-border: rgba(250, 204, 21, 0.28);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      box-shadow: var(--shadow);
+    }
+    .menu-btn {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3730a3, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: -0.5px;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      max-height: 400px;
+      overflow-y: auto;
+      display: none;
+      z-index: 60;
+    }
+    .search-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--surface-2); }
+    .search-item-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .search-item-meta { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+
+    /* Layout Shell */
+    .shell {
+      display: flex;
+      min-height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px 28px;
+      overflow-y: auto;
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+    .sidebar-section {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      padding: 14px 10px 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-btn.dimmed { opacity: 0.48; }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-pct {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-pct {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 60px 0 0 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 45;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px 60px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Hero / Cards */
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #4f46e5 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "SEM VI";
+      position: absolute;
+      right: 18px;
+      bottom: -14px;
+      font-size: 72px;
+      font-weight: 900;
+      opacity: 0.08;
+      letter-spacing: -2px;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.88);
+      font-size: 13.5px;
+      max-width: 680px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 11.5px; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .stat-sub { font-size: 11.5px; color: var(--text-soft); margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Elective Picker */
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field select, .field input, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .course-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .badge.code { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge.lab { background: var(--sl-bg); color: var(--sl-text); border-color: var(--sl-border); }
+
+    .course-card h3 { margin: 0; font-size: 15px; line-height: 1.3; }
+    .course-card-meta { font-size: 12px; color: var(--text-soft); }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      background: var(--surface-2);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(99, 102, 241, 0.03); }
+
+    /* Course View Header */
+    .course-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .course-header h1 {
+      margin: 6px 0 8px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .meta-chip {
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Jump Pills */
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .jump-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Unit Accordion */
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .unit-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      background: var(--surface);
+      user-select: none;
+    }
+    .unit-head:hover { background: var(--surface-2); }
+    .unit-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .unit-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .unit-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.3;
+    }
+    .unit-sub {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+    .unit-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .unit-body {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 14px;
+      display: block;
+    }
+    .unit-card.collapsed .unit-body { display: none; }
+    .unit-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+    .mini-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Topic Rows with Per-Point YT / PPT / SlideShare Links */
+    .topic-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 8px;
+      border-radius: 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+    .topic-row:last-of-type { border-bottom: none; }
+    .topic-row:hover { background: var(--surface-2); }
+    .topic-row.done .topic-text {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+    .topic-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .topic-check {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .topic-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .topic-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .res-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .res-link:hover { transform: translateY(-1px); opacity: 0.92; }
+    .res-yt { background: var(--yt-bg); color: var(--yt-text); border-color: var(--yt-border); }
+    .res-ppt { background: var(--ppt-bg); color: var(--ppt-text); border-color: var(--ppt-border); }
+    .res-sl { background: var(--sl-bg); color: var(--sl-text); border-color: var(--sl-border); }
+
+    .case-study {
+      margin-top: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Playlist / Resource items */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .pl-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pl-title { font-weight: 700; font-size: 13.5px; color: var(--text); }
+    .pl-channel { font-size: 11.5px; color: var(--text-soft); }
+
+    .notice {
+      font-size: 12.2px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 2fr 0.7fr 1fr 0.8fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .picker-grid { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        top: 60px;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main { padding: 16px 14px 48px; }
+      .brand-sub { display: none; }
+      .hide-sm { display: none; }
+      .topic-row { flex-direction: column; gap: 6px; }
+      .topic-links { padding-left: 27px; }
+      .calc-grid { grid-template-columns: 1.8fr 0.6fr 0.9fr 0.7fr; font-size: 12px; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .topic-links, .unit-toolbar, .tabs, .jump-pills, .no-print { display: none !important; }
+      .main { max-width: none; padding: 0; }
+      .unit-card.collapsed .unit-body { display: block !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <div class="brand" id="brandHome" title="Back to Semester VI Dashboard">
+      <div class="brand-badge">S6</div>
+      <div style="min-width:0">
+        <div class="brand-title">SPPU TE Comp — Sem VI Hub</div>
+        <div class="brand-sub">2024 Pattern • NEP-2020 • AY 2026–27</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search topic, unit, lab, code (e.g., PCA, COCOMO, AES)..." autocomplete="off" />
+      <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="notesQuickBtn" title="Quick Notes">📝 <span class="hide-sm">Notes</span></button>
+      <button class="icon-btn" id="printBtn" title="Print / Save PDF">🖨️ <span class="hide-sm">Print</span></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Theme">🌙</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="sidebar-backdrop" id="backdrop"></div>
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="mainView"></main>
+  </div>
+
+  <script>
+    const DATA = {"summary": [{"code": "PCC351COM", "name": "Machine Learning", "type": "PCC", "th": 4, "tut": 0, "pr": 0, "cce": 30, "ese": 70, "tw": 0, "prac": 0, "oral": 0, "total": 100, "credits": 4, "id": "ml"}, {"code": "PCC352COM", "name": "Software Engineering and Modelling", "type": "PCC", "th": 3, "tut": 0, "pr": 0, "cce": 30, "ese": 70, "tw": 0, "prac": 0, "oral": 0, "total": 100, "credits": 3, "id": "se"}, {"code": "PCC353COM", "name": "Machine Learning Lab", "type": "PCC", "th": 0, "tut": 0, "pr": 4, "cce": 0, "ese": 0, "tw": 25, "prac": 50, "oral": 0, "total": 75, "credits": 2, "id": "ml-lab"}, {"code": "PCC354COM", "name": "Software Engineering and Modelling Lab", "type": "PCC", "th": 0, "tut": 0, "pr": 2, "cce": 0, "ese": 0, "tw": 25, "prac": 0, "oral": 25, "total": 50, "credits": 1, "id": "se-lab"}, {"code": "PEC361COM", "name": "Programme Elective II (Pick 1)", "type": "PEC-II", "th": 3, "tut": 0, "pr": 0, "cce": 30, "ese": 70, "tw": 0, "prac": 0, "oral": 0, "total": 100, "credits": 3, "id": "pec2"}, {"code": "PEC362COM", "name": "Programme Elective III (Pick 1)", "type": "PEC-III", "th": 3, "tut": 0, "pr": 0, "cce": 30, "ese": 70, "tw": 0, "prac": 0, "oral": 0, "total": 100, "credits": 3, "id": "pec3"}, {"code": "PEC363COM", "name": "Elective III Lab (Matches Elective III)", "type": "PEC-III Lab", "th": 0, "tut": 0, "pr": 4, "cce": 0, "ese": 0, "tw": 25, "prac": 50, "oral": 0, "total": 75, "credits": 2, "id": "pec3-lab"}, {"code": "MDM371COM", "name": "Green Computing", "type": "MDM", "th": 0, "tut": 2, "pr": 2, "cce": 0, "ese": 0, "tw": 25, "prac": 0, "oral": 25, "total": 50, "credits": 3, "id": "green"}, {"code": "VSE372COM", "name": "Solar Technology and Maintenance", "type": "VSE", "th": 0, "tut": 0, "pr": 2, "cce": 0, "ese": 0, "tw": 50, "prac": 0, "oral": 0, "total": 50, "credits": 1, "id": "solar"}], "courses": [{"id": "ml", "code": "PCC351COM", "name": "Machine Learning", "shortName": "Machine Learning", "category": "Core Theory (PCC)", "group": "core", "kind": "theory", "credits": 4, "teaching": "Theory: 04 Hours/Week (12 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Probability and Statistics, Data Science, Python Programming", "searchTag": "Machine Learning", "objectives": ["Provide the fundamental concepts of Machine Learning.", "Develop an understanding of regression concepts, techniques, and evaluation metrics used for predictive modeling.", "Imbibe knowledge of classification models and algorithms for solving real-world classification problems.", "Familiarize students with clustering algorithms and ensemble learning techniques.", "Give insight into reinforcement learning concepts and their use in sequential decision-making problems."], "outcomes": ["CO1: Apply fundamental Machine Learning concepts in various learning paradigms and real-world engineering applications.", "CO2: Make use of various types of regression models for predictive modeling and data analysis.", "CO3: Identify different types of classification problems, including binary, multiclass, balanced, and imbalanced classification.", "CO4: Analyze clustering algorithms for grouping similar data points and ensemble learning techniques for improving model performance.", "CO5: Distinguish reinforcement learning from supervised and unsupervised learning approaches."], "units": [{"num": 1, "title": "Fundamentals of Machine Learning", "hours": "12 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Machine Learning & Scope of ML", "AI vs ML vs Data Science", "Traditional Programming vs ML Paradigm", "Real-world Engineering Applications of ML", "Types of Learning: Supervised, Unsupervised, Semi-supervised & Reinforcement Learning", "Models of ML: Geometric, Probabilistic, Logical Models", "Grouping and Grading Models in ML", "Parametric and Non-Parametric Models", "Introduction to Feature Engineering", "Feature Transformation & Dimensionality Reduction: Principal Component Analysis (PCA)", "Linear Discriminant Analysis (LDA)"], "caseStudy": "Machine Learning Based Student Performance Prediction and Feature Engineering Analysis"}, {"num": 2, "title": "Supervised Learning – Regression", "hours": "12 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Regression, Need of Regression & Regression vs Correlation", "Types of Regression: Univariate vs Multivariate, Linear vs Nonlinear, Simple vs Multiple", "Bias-Variance Tradeoff, Overfitting and Underfitting", "Simple and Multiple Linear Regression", "Polynomial Regression", "Decision Tree Regression", "Random Forest Regression", "Support Vector Regression (SVR)", "Regularization: Ridge Regression (L2)", "Regularization: Lasso Regression (L1)", "Evaluation Metrics: MSE, MAE, RMSE, and R-squared (R²)"], "caseStudy": "Comparative Study of Regression Techniques for House Price Prediction"}, {"num": 3, "title": "Supervised Learning – Classification", "hours": "12 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Classification & Need of Classification", "Binary vs Multiclass Classification; Balanced vs Imbalanced Classification", "Binary Classification: Linear Classification Model & Decision Boundary", "Performance Evaluation: Confusion Matrix, Accuracy, Precision, Recall, F1-Score", "Multiclass Classification: One-vs-One and One-vs-All Techniques", "Multiclass Confusion Matrix; Per-Class Precision & Recall; Macro, Micro & Weighted Averaging", "K-Nearest Neighbors (KNN) Classifier", "Linear Support Vector Machine (SVM) & Soft Margin SVM", "Kernel Functions in SVM: RBF (Gaussian), Polynomial, Sigmoid Kernel"], "caseStudy": "Comparative Study of Classification Algorithms for Email Spam Detection"}, {"num": 4, "title": "Unsupervised Learning and Ensemble Learning", "hours": "12 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Clustering, Need & Types of Clustering", "Hierarchical Clustering: Agglomerative and Divisive Methods", "K-Means Clustering Algorithm, Advantages and Limitations", "Elbow Method and Silhouette Method for Optimal K", "K-Medoids Clustering Algorithm", "Density-Based Clustering: DBSCAN Algorithm, Working, Advantages & Limitations", "Distribution-Based Clustering: Gaussian Mixture Model (GMM)", "Introduction to Ensemble Learning: Homogeneous vs Heterogeneous Methods", "Basic Ensemble Techniques: Max Voting, Averaging, Weighted Averaging", "Advanced Ensemble: Bagging and Random Forest", "Boosting: AdaBoost, Gradient Boosting & Stacking"], "caseStudy": "Customer Segmentation and Sales Prediction"}, {"num": 5, "title": "Reinforcement Learning", "hours": "12 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Introduction, Need & Components of Reinforcement Learning", "RL Comparison with Supervised & Unsupervised Learning; Applications & Challenges", "Markov Decision Process (MDP): Markov Property, Elements, Episodic vs Continuing Tasks", "RL Framework: Policy, State Value Function, Action Value Function", "Bellman Equation & Optimal Policy", "Exploration vs Exploitation & Epsilon-Greedy (ε-greedy) Strategy", "Dynamic Programming in Reinforcement Learning", "Q-Learning Algorithm and Update Rule", "Simple Reinforcement Learning for Game Playing (Tic-Tac-Toe)"], "caseStudy": "Smart Traffic Signal Control using Q-Learning"}], "playlists": [{"title": "Machine Learning Complete Playlist", "channel": "Gate Smashers", "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEXg5BV10k9THtjnS48yI-T"}, {"title": "Machine Learning (Quick Exam Revision)", "channel": "5 Minutes Engineering", "url": "https://www.youtube.com/playlist?list=PLYwpaL_SFmcBhOEPwf5cFwqo5B-cP9G4P"}, {"title": "Playlist to Machine Learning", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vjSzFNtIcivrqJeB0fHcuJH"}], "officialLinks": [{"label": "NPTEL: Intro to Machine Learning (Prof. B. Ravindran, IIT Madras)", "url": "https://nptel.ac.in/courses/106106139"}, {"label": "eBook: Elements of Statistical Learning (Hastie, Tibshirani, Friedman)", "url": "https://hastie.su.domains/ElemStatLearn/"}], "textBooks": ["Alpaydin, Ethem, \"Introduction to Machine Learning\", 2nd Edition, MIT Press, 2014 (ISBN: 978-0262028189)", "Müller, Andreas C. & Guido, Sarah, \"Introduction to Machine Learning with Python\", 1st Ed., O'Reilly, 2016 (ISBN: 978-1-449-36941-5)", "Mitchell, Tom M., \"Machine Learning\", 1st Edition, McGraw-Hill Education, 1997 (ISBN: 978-0070428072)"], "refBooks": ["Flach, Peter, \"Machine Learning: The Art and Science of Algorithms that Make Sense of Data\", Cambridge Univ. Press, 2012", "Murphy, Kevin P., \"Machine Learning: A Probabilistic Perspective\", MIT Press, 2012", "Shalev-Shwartz, S. & Ben-David, S., \"Understanding Machine Learning\", Cambridge Univ. Press, 2014"], "note": "Official PDF also lists NPTEL IIT Kharagpur (Prof. Sudeshna Sarkar) and Sutton & Barto RL textbook (URLs truncated in source PDF)."}, {"id": "se", "code": "PCC352COM", "name": "Software Engineering and Modelling", "shortName": "Software Engg & Modelling", "category": "Core Theory (PCC)", "group": "core", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Programming Fundamentals, Data Structures, Object-Oriented Programming Concepts", "searchTag": "Software Engineering", "objectives": ["To understand fundamental principles and challenges of software engineering.", "To study software process models and requirement engineering techniques.", "To apply software modelling concepts using UML diagrams.", "To understand project management, testing concepts.", "To introduce students to modern and advanced software engineering practices."], "outcomes": ["CO1: Explain software engineering principles and software development life cycle models.", "CO2: Analyze and document software requirements using standard practices.", "CO3: Design software systems using UML-based software modelling techniques.", "CO4: Apply project management, testing, and quality assurance techniques.", "CO5: Understand and evaluate modern and advanced trends in software engineering."], "units": [{"num": 1, "title": "Introduction to Software Engineering", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Software Engineering: Definition, Importance, Software Crisis, Software Myths & Reality", "Software Process Framework and SDLC", "Prescriptive Process Models: Waterfall Model, V-Model, Incremental Model", "Evolutionary Process Models: Prototyping, Spiral Model, RAD", "Agile Development: Agility and the Cost of Change", "Extreme Programming (XP)", "Overview of Scrum and Kanban"], "caseStudy": "Development of an Online Examination System to demonstrate various Software Life Cycle Models and Software Process Structures"}, {"num": 2, "title": "Requirements Engineering", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Requirements Engineering & Establishing the Groundwork", "Identifying Stakeholders, Multiple Viewpoints, Collaboration & First Questions", "Non-Functional Requirements & Traceability", "Eliciting Requirements: Collaborative Gathering & Usage Scenarios", "Elicitation Work Products & Developing Use Cases", "Building the Analysis Model & Elements of the Analysis Model", "Negotiating Requirements: Requirement Validation and Management", "Software Requirements Specification (SRS)"], "caseStudy": "Requirements Engineering and SRS development for a College ERP System"}, {"num": 3, "title": "Software Modelling", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Software Architecture: Design Principles, Patterns & Quality Attributes", "Types of Architectures: Layered, Client-Server, Microservices, MVC", "Architecture Documentation (4+1 View Model)", "Object Modelling Using UML & Basic OO Concepts", "Use Case Model & Class Diagrams", "Interaction Diagrams (Sequence & Collaboration)", "State Chart Diagram & Activity Diagrams", "Package Diagrams, Component Diagrams & Deployment Diagram"], "caseStudy": "Design and UML modelling of a Library Management System"}, {"num": 4, "title": "Software Project Management and Testing", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Software Project Management Complexities & Project Planning", "Metrics for Project Size Estimation (LOC, FP) & Empirical Estimation", "COCOMO – A Heuristic Estimation Technique", "Scheduling, Organisation & Team Structures, Staffing", "Risk Management & Software Configuration Management (SCM)", "Strategic Approach to Software Testing (Conventional, OO, WebApps)", "Validation Testing & System Testing", "Debugging, Defect Life Cycle, Manual and Automated Testing"], "caseStudy": "(a) E-Governance Citizen Service Portal planning using COCOMO; (b) Testing of an Online Shopping Web Application"}, {"num": 5, "title": "Advanced Concepts in Software Engineering", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Agile and DevOps Practices", "CI/CD Pipelines (Continuous Integration / Deployment)", "DevSecOps and Secure Software Development", "Software Architecture Patterns: Event-Driven, Serverless & Reactive Systems", "AI in Software Engineering (AI-assisted Development & Automated Testing)", "Low-Code / No-Code Platforms", "Software Sustainability and Green Computing"], "caseStudy": "Design and implementation of a Smart City Service Portal using Agile, DevOps, CI/CD, and Microservices"}], "playlists": [{"title": "Software Engineering Complete Playlist", "channel": "Gate Smashers", "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2"}, {"title": "Software Engineering (Prof. Rajib Mall)", "channel": "NPTEL IIT Kharagpur", "url": "https://www.youtube.com/playlist?list=PLbRMhDVUMngf8oZR3DpKMvYhZKga90JVt"}, {"title": "Playlist to Software Engineering", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vgYGBaBDqufEfJC99oD3juf"}, {"title": "Software Engineering", "channel": "KnowledgeGATE by Sanchit Sir", "url": "https://www.youtube.com/playlist?list=PLmXKhU9FNesTrw7n8ouPsSLEcduRlENHr"}], "officialLinks": [], "textBooks": ["Roger S. Pressman, \"Software Engineering: A Practitioner's Approach\", McGraw-Hill", "Ian Sommerville, \"Software Engineering\", Pearson Education"], "refBooks": ["Rajib Mall, \"Fundamentals of Software Engineering\", 5th Edition (ISBN: 978-93-88028-02-8)", "Pankaj Jalote, \"An Integrated Approach to Software Engineering\", Springer", "Booch, Rumbaugh, Jacobson, \"The UML User Guide\", Addison-Wesley"]}, {"id": "ml-lab", "code": "PCC353COM", "name": "Machine Learning Lab", "shortName": "ML Lab (Practical)", "category": "Core Lab (PCC)", "group": "core", "kind": "lab", "credits": 2, "teaching": "Practical: 04 Hours/Week", "exam": "Term Work: 25 Marks | Practical: 50 Marks", "totalMarks": 75, "prereq": "Probability and Statistics, Data Science, Python Programming (Companion: PCC351COM)", "searchTag": "Python scikit-learn", "objectives": ["Apply feature engineering, PCA/LDA, and multiple linear regression on open-access datasets.", "Implement polynomial regression, regularization (Ridge/Lasso), and logistic regression.", "Implement SVM classifiers, K-Means clustering, and DBSCAN.", "Evaluate ensemble learning techniques and Q-Learning algorithm."], "outcomes": ["CO1: Apply feature engineering, dimensionality reduction, and multiple linear regression.", "CO2: Demonstrate polynomial regression, regularization, and logistic regression.", "CO3: Make use of SVM classifiers, K-Means clustering, and DBSCAN.", "CO4: Evaluate ensemble learning techniques and the Q-Learning algorithm."], "labMeta": "Recommended OS: 64-bit Open Source Linux or Windows • Tools: Python, Jupyter Notebook, PyCharm, Spyder • Journal: Handwritten write-up + softcopy code/output (Green IT guideline).", "labGroups": [{"title": "Suggested Laboratory Experiments / Assignments (1–11)", "rule": "Complete all core assignments as directed by lab instructor", "items": [{"num": "1", "text": "Feature engineering: handle missing values, encode categorical variables, and scale numerical attributes on an open-access dataset."}, {"num": "2", "text": "Dimensionality reduction using PCA and LDA on a high-dimensional dataset and observe performance & efficiency."}, {"num": "3", "text": "Multiple Linear Regression model on a real-world dataset evaluated using MSE, RMSE, and R²."}, {"num": "4", "text": "Polynomial Regression with varying degrees to observe the bias-variance trade-off."}, {"num": "5", "text": "Regularization using Ridge (L2) and Lasso (L1) regression on a multivariate dataset (overfitting & multicollinearity)."}, {"num": "6", "text": "Binary classification using Logistic Regression evaluated via confusion matrix, precision, recall, and F1-score."}, {"num": "7", "text": "Support Vector Machine (SVM) classifiers with linear and nonlinear kernels; compare classification performance."}, {"num": "8", "text": "K-Means clustering algorithm to find optimal clusters using the Elbow or Silhouette method."}, {"num": "9", "text": "Density-based clustering using DBSCAN to identify clusters and noise points."}, {"num": "10", "text": "Ensemble learning (Random Forest or Boosting) compared against a baseline ML model."}, {"num": "11", "text": "Reinforcement Learning using Q-Learning for a game/decision task (e.g., Tic-Tac-Toe or Grid World) focusing on exploration-exploitation & optimal policy."}]}], "playlists": [{"title": "Machine Learning Tutorial Python", "channel": "codebasics", "url": "https://www.youtube.com/playlist?list=PLeo1K3hjS3uvCeTYTeyfe0-rN5r8zn9rw"}, {"title": "Machine Learning from Scratch (Python)", "channel": "Patrick Loeber", "url": "https://www.youtube.com/playlist?list=PLqnslRFeH2Upcrywf-u2etjdxxkL8nl7E"}, {"title": "ML Tutorial using Python (Hindi)", "channel": "Indian AI Production", "url": "https://www.youtube.com/playlist?list=PLfP3JxW-T70Hh7j17_NLzjZ8CejSPx40V"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "se-lab", "code": "PCC354COM", "name": "Software Engineering and Modelling Lab", "shortName": "SE & Modelling Lab", "category": "Core Lab (PCC)", "group": "core", "kind": "lab", "credits": 1, "teaching": "Practical: 02 Hours/Week", "exam": "Term Work: 25 Marks | Oral: 25 Marks", "totalMarks": 50, "prereq": "OOP, Data Structures & DBMS (Companion: PCC352COM)", "searchTag": "Software Engineering Lab", "objectives": ["Apply software engineering principles to real-world problem statements.", "Develop IEEE-format Software Requirement Specification (SRS) documents.", "Design and model software systems using UML tools (StarUML, Visual Paradigm).", "Implement testing strategies, Selenium automation, Agile Jira, and DevOps CI/CD with GitHub."], "outcomes": ["CO1: Perform feasibility analysis and project estimation for software systems.", "CO2: Develop SRS document using standard IEEE format.", "CO3: Design UML diagrams using modeling tools.", "CO4: Prepare and execute software test cases and quality plans.", "CO5: Apply Agile methodology and version control tools in software development.", "CO6: Develop a mini-project using complete SDLC approach."], "labMeta": "Evaluation: Term Work 25M (Timely Completion 5, Docs 5, Tools 5, Innovation 5, Mini-Project 5) • Oral/Practical: Impl 40%, Understanding 30%, Docs 20%, Viva 10% • Tools: StarUML, Visual Paradigm, Jira, Selenium, GitHub.", "labGroups": [{"title": "Part A — Process, Requirements & Management", "rule": "Any FIVE, 6th and 7th Mandatory", "items": [{"num": "A1", "text": "Study & compare Waterfall, V-Model, Spiral, and Incremental models; select & justify suitable model with deliverables."}, {"num": "A2", "text": "Identify stakeholders, prepare questionnaire, and develop usage scenarios for a selected software system."}, {"num": "A3", "text": "Study Scrum, Kanban, and XP; write sample user stories, sprint plan, and track tasks using Jira."}, {"num": "A4", "text": "Prepare IEEE-format SRS document including Functional and Non-functional Requirements."}, {"num": "A5", "text": "Requirements Traceability & Validation: prepare Requirements Traceability Matrix (RTM) and validate."}, {"num": "A6", "badge": "Mandatory", "text": "Risk identification and mitigation plan preparation."}, {"num": "A7", "badge": "Mandatory", "text": "Estimate using LOC/FP and apply COCOMO; prepare Gantt chart."}, {"num": "A8", "text": "Agile Project Planning and Tracking using Jira (Scrum, Kanban, XP & sample sprint)."}]}, {"title": "Part B — UML, Testing, DevOps & AI/Low-Code", "rule": "Any 3 from 1–5; 6, 7, 8 Mandatory", "items": [{"num": "B1", "text": "UML Use Case Diagram, DFD, and ER Diagram (e.g., Library Management or Online Shopping System)."}, {"num": "B2", "text": "UML Structural Modelling: Class, Package, and Component Diagrams."}, {"num": "B3", "text": "UML Behavioral Modelling: Sequence, Activity, and State Diagrams."}, {"num": "B4", "text": "Architectural Design: Layered, Client-Server, and Microservices architecture using 4+1 view model."}, {"num": "B5", "text": "Software Testing – Test Case Design for Black Box and White Box testing."}, {"num": "B6", "badge": "Mandatory", "text": "Manual and Automated Testing using Selenium WebDriver (Java/Python): open Chrome, navigate to Google Search & enter query."}, {"num": "B7", "badge": "Mandatory", "text": "DevOps & CI/CD Implementation: create Git repository and configure automated build & test pipeline on push."}, {"num": "B8", "badge": "Mandatory", "text": "AI in Software Engineering (AI tool for code/testing) OR develop app using a Low-Code platform."}]}, {"title": "Part C — Mini-Project (Team of 3–4 Students)", "rule": "Full SDLC deliverable (Feasibility, SRS, UML, Testing, Agile Sprint Docs, Report & Demo)", "items": [{"num": "MP", "badge": "Team 3-4", "text": "Any one (not limited to): (a) Library Management System, (b) Online Food Ordering System, (c) Hospital Management System, (d) Learning Management System."}]}], "playlists": [{"title": "Software Engineering Complete Playlist", "channel": "Gate Smashers", "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2"}, {"title": "Playlist to Software Engineering", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vgYGBaBDqufEfJC99oD3juf"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "qc", "code": "PEC361ACOM", "name": "Quantum Computing", "shortName": "Quantum Computing", "category": "Elective II (PEC361)", "group": "pec2", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Engineering Mathematics, Data Structures & Algorithms, Python Programming", "searchTag": "Quantum Computing", "objectives": ["Understand basics of quantum computing.", "Describe qubit representation, quantum states, measurement models, and required mathematics.", "Apply quantum gates and circuit rules to construct simple quantum circuits.", "Analyze multi-qubit systems and basic quantum algorithms.", "Develop and test small quantum programs using simulation tools (Qiskit/Cirq)."], "outcomes": ["CO1: Define qubit, superposition, entanglement, and quantum gate.", "CO2: Explain quantum state representation using Dirac notation and Bloch sphere.", "CO3: Construct and simulate basic quantum circuits using standard gate sets.", "CO4: Analyze fundamental quantum algorithms and entangled systems.", "CO5: Implement simple quantum programs using Qiskit/Cirq and interpret results."], "units": [{"num": 1, "title": "Foundations of Quantum Computing", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Motivation, Origin & Need for Quantum Computing", "Quantum Computer vs Classical Computer", "Classical Bits vs Qubits", "Quantum Mechanics Basics: Superposition and Entanglement", "Complex Numbers and Vectors", "Dirac (Bra-Ket) Notation", "Bloch Sphere Representation"], "caseStudy": "Quantum vs Classical Information; Modeling a Qubit System Using Bloch Sphere"}, {"num": 2, "title": "Mathematical Foundations, Qubits & Quantum Gates", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Qubit States and Normalization; Superposition Principle", "Measurement and Probability", "Single-Qubit Gates: X, Y, Z, H (Hadamard), Phase & Rotation Gates", "Matrix Representation of Gates & Gate Operations on Qubits", "Matrix Algebra: Basis Vectors, Orthogonality, Inner Product & Hilbert Spaces", "Matrices, Tensors, Unitary Operators & Projectors", "Dirac Notation, Eigenvalues and Eigenvectors"], "caseStudy": "Design and Analysis of a Single-Qubit Quantum Random Number Generator (QRNG)"}, {"num": 3, "title": "Multi-Qubit Systems, Circuits & Building Blocks", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Architecture of a Quantum Computing Platform", "Multi-Qubit States & Valid/Invalid Superposition", "Tensor Product Concept in Multi-Qubit Representation", "Controlled Gates: CNOT and CZ", "Entanglement and Bell States", "Quantum Circuit Model", "No-Cloning Theorem", "Quantum Teleportation"], "caseStudy": "Design and Analysis of a Two-Qubit Entangled System for Quantum Teleportation"}, {"num": 4, "title": "Basic Quantum Algorithms", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Quantum Parallelism", "Deutsch Algorithm", "Deutsch-Jozsa Algorithm", "Grover's Search Algorithm", "Shor's Factoring Algorithm", "Quantum Error Correction: 3-Qubit Repetition Codes", "Shor's 9-Qubit Error Correction Code"], "caseStudy": "Speedup Through Quantum Algorithms – From Deutsch to Grover"}, {"num": 5, "title": "Quantum Programming & Applications", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Qiskit / Cirq & Writing Basic Quantum Programs", "Circuit Simulation and Result Visualization", "Quantum Cryptography Basics", "Quantum Machine Learning, Quantum AI & Quantum Neural Networks", "Quantum Natural Language Understanding & Quantum Image Processing Overview", "Current Challenges and Future Scope", "OSS Toolkits: IBM Quantum Experience, Microsoft Q#, Rigetti PyQuil (QPU/QVM)"], "caseStudy": "Building and Deploying a Quantum Program Using Open-Source Quantum Toolkits"}], "playlists": [{"title": "Understanding Quantum Information & Computation (John Watrous)", "channel": "Qiskit", "url": "https://www.youtube.com/playlist?list=PLOFEBzvs-VvqKKMXX4vbi4EB1uaErFMSO"}, {"title": "Quantum Information and Computing (Prof. D.K. Ghosh)", "channel": "Quantum AI", "url": "https://www.youtube.com/playlist?list=PLq-Gm0yRYwThGmlypvSFQ-kT2rPaXKAZ5"}, {"title": "Quantum Computing for Everyone in Hindi", "channel": "Rajan Chopra", "url": "https://www.youtube.com/playlist?list=PLHO7IP-WvJpkHwNSJwBnAWBjx5eFJgWq5"}], "officialLinks": [{"label": "IBM Quantum Learning", "url": "https://quantum.cloud.ibm.com/learning/en"}, {"label": "IBM Quantum Docs Quick Start", "url": "https://quantum.cloud.ibm.com/docs/en/guides/quick-start"}, {"label": "Amazon Braket Documentation", "url": "https://aws.amazon.com/braket/"}, {"label": "PyQuil Documentation", "url": "https://pyquil.readthedocs.io/en/stable/"}], "textBooks": ["Michael A. Nielsen, \"Quantum Computation and Quantum Information\", Cambridge Univ. Press", "David McMahon, \"Quantum Computing Explained\", Wiley, 2008", "Vladimir Silva, \"Practical Quantum Computing for Developers\", 2018", "Peter Wittek, \"Quantum Machine Learning\", Elsevier Publications"], "refBooks": ["Bernard Zygelman, \"A First Introduction to Quantum Computing and Information\", 2018", "Andreas Wichert, \"Principles of Quantum Artificial Intelligence\", World Scientific", "Giuliano Gladioli La Guardia, \"Quantum Error Correction Codes\", Springer, 2021"]}, {"id": "ds", "code": "PEC361BCOM", "name": "Distributed Systems", "shortName": "Distributed Systems", "category": "Elective II (PEC361)", "group": "pec2", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Good understanding of Programming and Problem Solving concepts", "searchTag": "Distributed Systems", "objectives": ["Learn fundamentals of Distributed Systems.", "Learn types of communication and synchronization.", "Acquaint with Distributed File Systems.", "Understand consistency and replication.", "Understand fault tolerance based Distributed Systems."], "outcomes": ["CO1: Analyze Distributed Systems types and architectural styles.", "CO2: Implement communication and synchronization algorithm mechanisms.", "CO3: Apply replication techniques and consistency models.", "CO4: Develop the components of Distributed File System.", "CO5: Implement different distributed algorithms over current distributed platforms."], "units": [{"num": 1, "title": "Introduction to Distributed Systems & Architecture", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Definition, Characteristics & Properties of Distributed Systems", "Design Goals: Resource Sharing, Transparency, Openness, Scalability & Pitfalls", "Types of Distributed Systems & Distributed vs Other Computing Models", "Architectural Styles: Layered, Object-based & Publish-Subscribe Architectures", "Middleware Organization: Wrappers, Interceptors, Modifiable Middleware", "System Architectures: Centralized, Decentralized, Hybrid (NFS, Web)", "Design Issues and Challenges (Systems & Algorithm Perspectives)"], "caseStudy": "Case Study of Middleware System (Design, Architecture and Application)"}, {"num": 2, "title": "Communication and Synchronization", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Layered Protocols & Types of Communication", "Remote Procedure Calls (RPC)", "Message-Oriented, Stream-Oriented & Multicast Communication; Message Queuing Systems", "Physical Clock Synchronization & GPS; Clock Sync Algorithms", "Logical Clocks: Lamport's Logical Clocks & Vector Clocks", "Mutual Exclusion: Centralized, Decentralized, Distributed & Token Ring Algorithms", "Election Algorithms: Traditional, Wireless & Large-Scale Systems"], "caseStudy": "Comparison of Mutual Exclusion and Leader Election Algorithms"}, {"num": 3, "title": "Coordination, Consistency and Replication", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Data-Centric Consistency Models: Continuous Consistency & Ordering of Operations", "Client-Centric Consistency: Eventual, Monotonic Reads/Writes, Read-Your-Writes, Writes-Follow-Reads", "Consistency Protocols: Primary-Based & Replicated-Write Protocols", "Cache-Coherence Protocols & Implementing Client-Centric Consistency", "Reasons for Replication & Replication as Scaling Technique", "Replica-Server Placement, Content Replication & Content Distribution"], "caseStudy": "Bayou and Coda Replication Services"}, {"num": 4, "title": "Distributed File Systems", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Features of Distributed File Systems, File Models & Accessing Methods", "File Sharing Semantics & File Caching Schemes", "File Replication, Fault Tolerance & Atomic Transactions", "DFS Design Principles & Security", "Naming: Names, Identifiers, and Addresses", "Flat Naming, Structured Naming & Attribute-Based Naming"], "caseStudy": "DCE Distributed File System, Sun NFS (SunNetwork), and Andrew File System (AFS)"}, {"num": 5, "title": "Advancements in Distributed Systems", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Epidemic and Gossip-based Algorithms", "P2P: Napster & Gnutella Networks; DHTs (Chord, Pastry, BitTorrent)", "Distributed Minimum Spanning Tree (MST)", "The FLP Impossibility Result", "Consistency Models and the CAP Theorem", "Consensus Protocols: Paxos and Raft", "Byzantine Generals' Problem & Virtual Synchrony", "Bitcoin, Blockchains & Amazon Dynamo"], "caseStudy": "Any one: Facebook Cassandra, Google Percolator, LinkedIn Voldemort, Condor, Microsoft DryadLINQ"}], "playlists": [{"title": "Distributed Systems Lecture Series", "channel": "Martin Kleppmann", "url": "https://www.youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB"}, {"title": "MIT 6.824 Distributed Systems", "channel": "MIT 6.824", "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB"}, {"title": "Distributed Computing [Hindi]", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vhYroMrNpoBYiBUFzTwEZot"}, {"title": "Distributed Systems", "channel": "Education 4u", "url": "https://www.youtube.com/playlist?list=PLrjkTql3jnm9FEOXHA_qjR-TMODlaIk-W"}], "officialLinks": [{"label": "NPTEL: Distributed Systems (Prof. Rajiv Misra)", "url": "https://nptel.ac.in/courses/106/106/106106168/"}, {"label": "NPTEL: Distributed Systems Alt (Prof. Rajiv Misra)", "url": "https://nptel.ac.in/courses/106/104/106104182/"}, {"label": "NPTEL: Advanced Distributed Systems (Prof. Smruti R. Sarangi)", "url": "https://nptel.ac.in/courses/106102237"}], "textBooks": ["Maarten van Steen & Andrew S. Tanenbaum, \"Distributed Systems: Principles and Paradigms\", 3rd Edition", "George Coulouris, Jean Dollimore, Tim Kindberg, \"Distributed Systems: Concepts and Design\", 5th Edition"], "refBooks": ["Ajay D. Kshemkalyani & Mukesh Singhal, \"Distributed Computing: Principles, Algorithms and Systems\", Cambridge, 2011", "Singhal & Shivaratri, \"Advanced Concepts in Operating Systems\", McGraw Hill", "Vijay K. Garg, \"Elements of Distributed Computing\", Wiley"]}, {"id": "uxui", "code": "PEC361CCOM", "name": "User Interface and User Experience Design", "shortName": "UX/UI Design", "category": "Elective II (PEC361)", "group": "pec2", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Basic Computing & Web Fundamentals", "searchTag": "UI UX Design", "objectives": ["Understand principles of user-centered interface design.", "Apply visual and interaction design techniques for digital interfaces.", "Analyze user requirements using UX research methods.", "Develop wireframes and prototypes for applications.", "Explore modern UI/UX tools and industry practices."], "outcomes": ["CO1: Explain fundamental concepts of UI/UX and user-centered design principles.", "CO2: Apply HCI and visual design principles in interface design.", "CO3: Analyze user needs using UX research techniques and information architecture.", "CO4: Develop wireframes and interactive prototypes using modern design tools.", "CO5: Evaluate modern UI/UX trends, tools, and industry practices."], "units": [{"num": 1, "title": "Introduction to UI/UX Design", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Importance of User-Centric Design & Goals of UI Design", "Design Thinking Process & Role of UX in Product Lifecycle", "Mental and Conceptual Models", "Shneiderman's Eight Golden Rules & Gestalt Principles of Design", "Visual Design Principles, Form vs Function, Metaphors, Idioms & Affordances", "UI Elements: Input Controls, Navigation, Information Components, Containers", "User Research: Qualitative vs Quantitative, Behavioral vs Attitudinal", "Personas, User Stories, Scenarios & Affinity Mapping"], "caseStudy": "A Good and a Bad User Interface Design"}, {"num": 2, "title": "Usability Engineering, Evaluation and Testing", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Concept & Principles of Usability; Benefits for Users & Organizations", "Internationalization, Localization & Human Errors Impact on Usability", "Human Information Processing & Memory", "Fitts's Law and Hick's Law", "Heuristic Evaluation & Cognitive Walkthrough", "Usability Testing: Think-Aloud, A/B Testing, Heatmaps & UX Metrics", "UX Ideation, Content & Interaction Mapping, Paper Prototyping", "Applying Nielsen's Usability Heuristics & Iterative Refinement"], "caseStudy": "Heuristic Evaluation of a Popular Web/Mobile App"}, {"num": 3, "title": "Web Design: Strategies and Information Architecture", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["User-Centric Design UX Phases: Waterfall vs Agile; Web vs App", "Determining Strategy: User Needs, Client Needs & Target Audience", "Outlining Scope: Content and Functionality (In vs Out)", "Information Architecture & Sitemaps", "Sitemap Concerns, Annotated Sitemaps & Elements", "Treejack Testing Introduction & Treejack Analysis"], "caseStudy": "Information Architecture & Sitemap Design for an E-Learning Website"}, {"num": 4, "title": "Wireframing Fundamentals & Prototyping", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Wireframes: Purpose, Low-Fidelity vs High-Fidelity Wireframes", "Sketching Interfaces, Layout Grids, Design Hierarchy & Responsive Layouts", "Prototyping: Paper, Digital & Interactive Prototypes; Fidelity Levels", "Interaction Design: Micro-interactions, Feedback Mechanisms & Navigation Flows", "UI Design Tools: Figma, Adobe XD, Sketch & InVision", "Collaborative Workflows & Developer Handoff", "Design Documentation: User Flow Diagrams, Storyboards & Design Systems"], "caseStudy": "Interactive Prototype & Design System in Figma"}, {"num": 5, "title": "Designing UX for Tomorrow", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Voice UI & Touchless Gesture Control", "Intelligent UX, Conversational UX, Immersive Media & Fluid UX", "Designing for Web, Mobile & IoT Applications", "Industry-Specific UX: FinTech, Education, Healthcare, E-commerce, Industrial", "Designing for Wearable Devices", "Designing for AR, VR, and Mixed Reality (MR) & Future Challenges"], "caseStudy": "Future UX Evaluation: Conversational AI or AR/VR Interface"}], "playlists": [{"title": "Figma Design for Beginners", "channel": "Figma (Official)", "url": "https://www.youtube.com/playlist?list=PLXDU_eVOJTx5IuSrbtanZHnDuPB3Hx0hq"}, {"title": "Figma – UI/UX Designing Tool", "channel": "College Wallah", "url": "https://www.youtube.com/playlist?list=PLxgZQoSe9cg288dUrx6IA9EEEWZvDuNp8"}, {"title": "UI/UX Design for Beginners with Projects 2026", "channel": "Ali Hassan", "url": "https://www.youtube.com/playlist?list=PLdvOfoe7PXT0ouChAnR1nHlT8BJIo5hP_"}], "officialLinks": [], "textBooks": ["Ben Shneiderman et al., \"Designing the User Interface: Strategies for Effective HCI\", Pearson", "Don Norman, \"The Design of Everyday Things\", Basic Books", "Russ Unger & Carolyn Chandler, \"A Project Guide to UX Design\", New Riders"], "refBooks": ["Steve Krug, \"Don't Make Me Think\", New Riders", "Alan Cooper et al., \"About Face: The Essentials of Interaction Design\", Wiley", "Jesse James Garrett, \"The Elements of User Experience\", New Riders", "Jeff Gothelf & Josh Seiden, \"Lean UX\", O'Reilly"]}, {"id": "sp", "code": "PEC361DCOM", "name": "System Programming", "shortName": "System Programming", "category": "Elective II (PEC361)", "group": "pec2", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Fundamentals of Programming Language and Data Structures", "searchTag": "System Programming", "objectives": ["Understand system software, machine architecture, language processors, and assemblers.", "Introduce design of macroprocessors, loaders, and linkers.", "Understand lexical and syntax analysis, parsing, SDT, and error handling.", "Understand phases of a compiler, interpreter, and debugger.", "Introduce device drivers, system utilities, runtime systems, and virtualization."], "outcomes": ["CO1: Explain and demonstrate working principles of system software components & assemblers.", "CO2: Analyze and describe macroprocessors, loaders, and linkers.", "CO3: Design and implement basic lexical analyzers and parsers.", "CO4: Analyze and differentiate phases of a compiler, interpreter, and debugger.", "CO5: Explain and evaluate device drivers, system utilities, runtime systems & virtualization tools."], "units": [{"num": 1, "title": "System Software and Language Processors", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["System Software vs Application Software & Components", "Basic Machine Architecture, Instruction Cycle & Addressing Modes", "Overview of Language Processors: Assembler, Compiler, Interpreter & Bootstrapping", "Assembler Design: Symbol Table, Literal Table, Pool Table, Directives & Forward References", "One-Pass and Two-Pass Techniques for Assembler", "Basics of Linker, Loader, System Utilities & Error Diagnostics"], "caseStudy": "Development of System Programming Tools at Microsoft"}, {"num": 2, "title": "Macro Processors, Linkers, Loaders", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Macro Definition, Macro Call, Macro Expansion & Nested Macro Calls", "Advanced Macro Facilities, Design Issues & One-Pass / Two-Pass Macro Processors", "Relocation and Linking Concepts; Design of a Linker", "Self-Relocating Programs, Overlay Structured Programs & Static vs Dynamic Linking", "Loading Schemes: Compile-and-Go, General, Direct & Absolute Loaders", "Comparison of Linkers and Loaders"], "caseStudy": "Macro Expansion and Program Relocation Using Two-Pass Macro Processor & Relocating Loader"}, {"num": 3, "title": "Scanning, Parsing and Language Translator", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Programming Language Grammars, Classification, Ambiguity & Context Free Grammar (CFG)", "Lexical Analysis: Tokens, Patterns, Lexemes & Lexical Errors", "Regular Definitions, Transition Diagrams & Finite Automata for Token Recognition", "Top-Down Parsing – LL Parser", "Bottom-Up Parsing – LR Parser", "Syntax-Directed Translation (SDT) & Error Handling/Recovery Mechanisms"], "caseStudy": "LEX/FLEX and YACC/BISON Specification, Workflow & Compiler Applications"}, {"num": 4, "title": "Compilers, Interpreters and Debugger", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Compiler Structure, Data Structures, Scope Rules & Memory Allocation", "Phases of Compiler: Lexical, Syntax, Semantic Analysis", "Intermediate Code Generation, Code Optimization & Target Code Generation", "Interpreters: Working, Compiler vs Interpreter, Performance & JS Interpreters", "Debuggers: Types of Errors, Techniques & Popular Debuggers (GDB, IDE Debuggers)"], "caseStudy": "GCC (GNU Compiler Collection)"}, {"num": 5, "title": "Device Drivers and Modern Extensions", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Device Drivers: Character, Block, Network, Printer & Display Drivers", "System Utilities: File Management, Disk, Backup/Recovery & Compression Tools", "Runtime Support Systems: Runtime Libraries & Garbage Collectors", "Just-In-Time (JIT) Compilers & Virtual Machines (JVM, .NET CLR)", "Virtualization & Containers: Hypervisors (VMware, VirtualBox, KVM) & Docker"], "caseStudy": "Virtualization Using Type-2 Hypervisor: Oracle VirtualBox"}], "playlists": [{"title": "System Programming & Compiler Construction", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9vh9l2_rk2OGAWYcA9b8X9Y5"}, {"title": "SPCC Complete Lectures", "channel": "Last moment tuitions", "url": "https://www.youtube.com/playlist?list=PL0s3O6GgLL5fLboFu3TwM8XCgbm7m5U5n"}, {"title": "Compiler Design (Complete Playlist)", "channel": "Gate Smashers", "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc"}, {"title": "Compiler Design", "channel": "Neso Academy", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjT3oJxFXRgjPNzeS-LFY-q"}], "officialLinks": [{"label": "NPTEL: Compiler Design", "url": "https://nptel.ac.in/courses/106/105/106105190"}, {"label": "Stanford Compilers (Coursera)", "url": "https://www.coursera.org/learn/compilers"}], "textBooks": ["D. M. Dhamdhere, \"System Programming and Operating Systems\", McGraw Hill Education", "Aho, Lam, Sethi, Ullman, \"Compilers: Principles, Techniques, and Tools\" (2nd Ed.), Pearson", "Santanu Chattopadhyay, \"System Software\", PHI, 2007"], "refBooks": ["Leland L. Beck, \"System Software: An Introduction to Systems Programming\", 3rd Ed., Pearson", "Andrew W. Appel, \"Modern Compiler Implementation in C\", Cambridge Univ. Press", "John J. Donovan, \"System Programming\", Tata McGraw-Hill"]}, {"id": "ir", "code": "PEC362ACOM", "name": "Information Retrieval", "shortName": "Information Retrieval", "category": "Elective III (PEC362)", "group": "pec3", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Data Structures, Algorithms, Basic Probability", "searchTag": "Information Retrieval", "objectives": ["Understand concepts of Information Retrieval (IR) and clustering in IR.", "Study indexing structures for Information Retrieval.", "Evaluate performance of IR systems and search user interfaces.", "Explore web search, multimedia retrieval, and recent trends in IR."], "outcomes": ["CO1: Understand IR concepts and apply clustering techniques in IR.", "CO2: Study indexing structures for Information Retrieval.", "CO3: Evaluate the performance of IR systems and understand search interfaces.", "CO4: Map IR concepts to recent developments in Information Retrieval.", "CO5: Interpret recent trends and applications in Information Retrieval."], "units": [{"num": 1, "title": "Introduction to IR & Text Processing", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to IR: Definition, Need, IR vs Database Systems & Applications", "Components of IR System & Architecture of a Search Engine", "Types of Documents: Structured, Semi-structured, Unstructured", "Text Preprocessing: Tokenization, Stop Word Removal, Stemming (Porter Algorithm), Lemmatization", "Term Weighting: Bag of Words, TF, IDF & TF-IDF", "Vector Space Model (Basics) & Cosine Similarity", "Introduction to Inverted Index (Structure & Need)"], "caseStudy": "Spam Email Filtering using Text Preprocessing"}, {"num": 2, "title": "Information Retrieval Models", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Boolean Retrieval Model: AND, OR, NOT Queries & Limitations", "Ranked Retrieval & Vector Space Model (Document/Query Vectors, Cosine Ranking)", "Probabilistic Retrieval Model, Binary Independence Model & Relevance Feedback", "BM25 Ranking Function (Basic Concept)", "Language Models for IR: Query Likelihood & Smoothing Basics", "Evaluation Metrics: Precision, Recall, F1, MAP Overview"], "caseStudy": "Vector Space Model in Academic Digital Libraries"}, {"num": 3, "title": "Index Compression and Dynamic Inverted Indices", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Performance Evaluation: Precision, Recall & Alternative Measures", "Ontology: Information Sharing, Semantic Web Languages & Ontology Creation", "General-Purpose Compression: Huffman Coding, Arithmetic Coding & Text Compression", "Compressing Postings Lists: Nonparametric & Parametric Gap Compression", "Index Compression for Query Performance, Decoding Speed & Document Reordering", "Dynamic Inverted Indices: Incremental Updates, Contiguous vs Noncontiguous Lists, Deletions & GC"], "caseStudy": "Ontology-Based Medical Information Retrieval (PubMed + MeSH Ontology)"}, {"num": 4, "title": "Web Searching", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Web Challenges & Characteristics; Centralized vs Distributed Search Engines", "Search Engine User Interfaces, Ranking & Meta-searchers", "Web Crawling, Indices, Browsing & Searching Using Hyperlinks", "Trends and Research Issues in Web Search", "Introduction to Web Scraping with Python: Requests, HTML Parsing & BeautifulSoup"], "caseStudy": "Web Crawling Architecture (Googlebot)"}, {"num": 5, "title": "Advanced Information Retrieval", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["XML Retrieval: Concepts, Challenges, VSM for XML & Evaluation", "Text-Centric vs Data-Centric XML Retrieval", "Recommendation Systems: Collaborative Filtering & Content-Based Filtering", "Introduction to Semantic Web"], "caseStudy": "Personalized Search using User Profiling"}], "playlists": [{"title": "Introduction to Information Retrieval", "channel": "NPTEL-NOC IITM", "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M_QawmzfKcVkvte5ijTUozS"}, {"title": "Information Retrieval System Playlist", "channel": "CSE Simplified", "url": "https://www.youtube.com/playlist?list=PLBy5S55-dId2xOctxWHBIoWXNs2JKTnZJ"}, {"title": "Information Retrieval and Web Search", "channel": "Dwaipayan Roy", "url": "https://www.youtube.com/playlist?list=PLpwnR8mPhhf8m7L_b9cSRLdjPW2soerAd"}], "officialLinks": [{"label": "NPTEL: Information Retrieval (noc25_cs19)", "url": "https://onlinecourses.nptel.ac.in/noc25_cs19/preview"}, {"label": "NYU DWDM/IR Workshop Notes", "url": "https://workshop.sps.nyu.edu/~sultans/dwdm/"}], "textBooks": ["Baeza-Yates & Ribeiro-Neto, \"Modern Information Retrieval\", Pearson Education", "C. J. van Rijsbergen, \"Information Retrieval\"", "Heiner Stuckenschmidt & Frank van Harmelen, \"Information Sharing on the Semantic Web\", Springer"], "refBooks": ["Arun K. Pujari, \"Data Mining Techniques\", 3rd Ed., Universities Press", "Vikram Pudi & P. Radha Krishna, \"Data Mining\", Oxford Univ. Press"]}, {"id": "dva", "code": "PEC362BCOM", "name": "Data Visualization and Analytics", "shortName": "Data Viz & Analytics", "category": "Elective III (PEC362)", "group": "pec3", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Python Programming, Basic Statistics", "searchTag": "Data Visualization Analytics", "objectives": ["Understand Data Analytics and its Lifecycle.", "Understand computational statistics in Data Science.", "Apply data modeling strategies for predictive and analytical tasks.", "Understand text analytics techniques and evaluation metrics.", "Become conversant with visualization tools and Big Data processing."], "outcomes": ["CO1: Understand Data Science, Big Data, and the Data Analytics Lifecycle.", "CO2: Apply inferential statistical techniques to analyze datasets.", "CO3: Implement predictive analytics models using Python programming.", "CO4: Analyze text data and evaluate ML models using standard metrics.", "CO5: Implement data visualization using Python tools and Tableau."], "units": [{"num": 1, "title": "Introduction to Data Analytics and Life Cycle", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Introduction to Data Science, Big Data & 5 V's of Big Data", "Business Intelligence (BI) vs Data Science", "Data Types, Data Collection & Need for Data Wrangling", "Wrangling Methods: Cleaning, Integration, Reduction, Transformation, Discretization", "Data Analytics Lifecycle (Phases 1–6: Discovery, Prep, Planning, Building, Communicating, Operationalize)"], "caseStudy": "Global Innovation Social Network and Analysis (GINA)"}, {"num": 2, "title": "Inferential Statistics", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Measures of Central Tendency: Mean, Median, Mode, Mid-range", "Measures of Dispersion: Range, Variance, Mean Deviation, Standard Deviation", "Bayes' Theorem", "Hypothesis Testing: Basics, Need & Sample Hypothesis Testing", "Pearson Correlation", "Chi-Square Test & t-Test"], "caseStudy": "Statistical Analysis (Central Tendency & Dispersion) on an Employee Dataset"}, {"num": 3, "title": "Predictive Analytics", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Essential Python Libraries & Data Preprocessing (Duplicates, Mapping, Missing Data)", "Analytics Types: Predictive, Descriptive & Prescriptive", "Association Rules: Apriori Algorithm", "Linear Regression & Logistic Regression", "Classification: Decision Trees & Scikit-Learn Basics", "Clustering: K-Means Algorithm"], "caseStudy": "Spam Mail Dataset Preprocessing Methods"}, {"num": 4, "title": "Text Analytics and Model Evaluation", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["History, Seven Practices & Applications of Text Analytics", "Text Preprocessing, Bag of Words, TF-IDF & Topic Modeling", "Introduction to Social Network Analysis (SNA)", "Naïve Bayes Classifier for Text Classification", "Model Evaluation: Holdout, Random Subsampling, Confusion Matrix, Parameter Tuning & AUC-ROC Curves"], "caseStudy": "Spam Mail Classification with Naïve Bayes & Model Evaluation"}, {"num": 5, "title": "Data Visualization and Big Data Processing", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Big Data Visualization Challenges & Python Plots (Line, Scatter, Histogram, Density, Box, Pie, Area, Heatmap, Funnel)", "Open-Source Visualization Tools & Tableau", "Hadoop Ecosystem, Architecture, HDFS & Common Shell Commands", "Anatomy of HDFS File Write & Read; NameNode, Secondary NameNode & DataNode", "Hadoop MapReduce Paradigm, Jobs & TaskTrackers", "Apache Spark Framework & Hadoop vs Apache Spark"], "caseStudy": "Sales Data Visualization using Tableau"}], "playlists": [{"title": "Data Science & Big Data Analytics", "channel": "Padh Le Yaar", "url": "https://www.youtube.com/playlist?list=PLEKOOqhTgWxGCp2pRk6VTcUGniyktFHfK"}, {"title": "Data Analyst Full Course (Hindi)", "channel": "The iScale", "url": "https://www.youtube.com/playlist?list=PLxzTa0VPR9ryvGSuCm4RS8aeAvOLXz9XM"}, {"title": "Tableau Tutorial Playlist", "channel": "TutorialsPoint", "url": "https://www.youtube.com/playlist?list=PLWPirh4EWFpGXTBu8ldLZGJCUeTMBpJFK"}, {"title": "R Programming Tutorial", "channel": "Simplilearn", "url": "https://www.youtube.com/playlist?list=PLEiEAq2VkUUKAw0aAJ1W4jpZ1q9LpX4yG"}], "officialLinks": [{"label": "Scikit-Learn Official Tutorials", "url": "https://scikit-learn.org/stable/"}, {"label": "Python for Everybody PDF", "url": "http://do1.dr-chuck.com/pythonlearn/EN_us/pythonlearn.pdf"}], "textBooks": ["David Dietrich & Barry Hiller, \"Data Science and Big Data Analytics\", EMC / Wiley, 2012", "Jiawei Han, Micheline Kamber, Jian Pei, \"Data Mining: Concepts and Techniques\", 3rd Ed., Elsevier"], "refBooks": ["Wes McKinney, \"Python for Data Analysis\", O'Reilly Media", "Seema Acharya & Subhashini Chellappan, \"Big Data and Analytics\", Wiley", "Chirag Shah, \"A Hands-On Introduction to Data Science\", Cambridge, 2020"]}, {"id": "cns", "code": "PEC362CCOM", "name": "Cryptography and Network Security", "shortName": "Cryptography & Security", "category": "Elective III (PEC362)", "group": "pec3", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Computer Networks, Cloud Computing", "searchTag": "Cryptography Network Security", "objectives": ["Understand fundamental concepts of cryptography and network security.", "Study classical and modern encryption techniques.", "Learn authentication, digital signatures, and key management.", "Acquire knowledge of security protocols (IPSec, SSL/TLS, PGP, S/MIME).", "Understand network, wireless, web, and emerging security challenges."], "outcomes": ["CO1: Understand fundamental principles of cryptography and network security.", "CO2: Analyze symmetric and asymmetric encryption algorithms.", "CO3: Implement authentication and key management mechanisms.", "CO4: Identify and evaluate information security threats and vulnerabilities.", "CO5: Study network security and evaluate security issues in modern computing."], "units": [{"num": 1, "title": "Introduction to Security Basics", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Need for Security & Types of Security Attacks (Active vs Passive)", "Security Approaches, Security Services & Security Mechanisms", "Model for Network Security & Basic Terminologies", "Cryptography Concepts and Techniques", "Steganography"], "caseStudy": "1. Data Hiding in Military Communication (Crypto + Stego) | 2. Data Breach in Online Banking System"}, {"num": 2, "title": "Data Encryption Techniques", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Symmetric Ciphers & Stream Ciphers", "Substitution Techniques: Caesar, Monoalphabetic, Playfair, Hill, Polyalphabetic Ciphers", "Transposition Techniques", "Block Ciphers: DES, 3DES & Advanced Encryption Standard (AES)", "Public-Key Cryptosystems: RSA Algorithm", "ElGamal Cryptography & Diffie-Hellman Key Exchange", "Knapsack Algorithm & Elliptic Curve Cryptography (ECC)"], "caseStudy": "1. Secure Online Payment System | 2. Secure Military Communication Using Classical & Modern Ciphers"}, {"num": 3, "title": "Data Integrity Algorithms and Web Security", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Cryptographic Hash Functions: Requirements, Security & CBC-based Hashes", "SHA, SHA-3, MD4 & MD5", "Message Authentication Codes (MACs): Requirements, Functions & Security", "Digital Signatures, Digital Signature Standard (DSS) & X.509 Certificate", "Web Security Issues, HTTPS, SSH & Email Security (PGP, S/MIME)"], "caseStudy": "1. Securing Online University Examination System | 2. Corporate Comms with IPSec, SSH & Email Security"}, {"num": 4, "title": "Security Requirements & Protocols", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["IP Security (IPSec): Architecture, AH, ESP, ISAKMP Protocols & VPN", "Web Security: SSL/TLS Sessions, Record, Change Cipher Spec, Alert & Handshake Protocols", "Electronic Mail Security: PGP, MIME, S/MIME & Comparison", "Secure Electronic Transaction (SET)"], "caseStudy": "1. Secure Corporate VPN (IPSec & SSL) | 2. Secure Online Shopping (Email Security & SET)"}, {"num": 5, "title": "Network, Wireless and Emerging Security", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["OSI Security Architecture, Access Control & Flooding Attacks", "Intrusion Detection Systems (IDS) & Host/Network-based Honeypots", "Firewalls (Types, Access Policies) & Intrusion Prevention Systems (IPS)", "Multilevel Security & Trusted Systems", "Wireless Security: WEP, WPA, WPA2, WPA3", "Web Attacks: XSS, SQL Injection, CSRF (Basics)", "Blockchain Cryptography, Cloud Security Basics & IoT Security Challenges"], "caseStudy": "1. SQL Injection on E-Commerce Website | 2. Secure Banking Infrastructure with Trusted Computing"}], "playlists": [{"title": "Cryptography & Network Security", "channel": "Neso Academy", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgJU3EsOYDTW7m6SUmW6kII"}, {"title": "Cryptography & System Security", "channel": "Perfect Computer Engineer", "url": "https://www.youtube.com/playlist?list=PLPIwNooIb9viexdR0fCeMwTThgZBx4lBJ"}, {"title": "Cryptography and Network Security", "channel": "Abhishek Sharma", "url": "https://www.youtube.com/playlist?list=PL9FuOtXibFjV77w2eyil4Xzp8eooqsPp8"}], "officialLinks": [], "textBooks": ["William Stallings & Lawrie Brown, \"Computer Security: Principles and Practice\", 3rd Ed., Pearson", "William Stallings, \"Cryptography and Network Security: Principles and Practice\", 5th Ed., Pearson", "Nina Godbole & Sunit Belapure, \"Cyber Security\", Wiley"], "refBooks": ["Atul Kahate, \"Cryptography and Network Security\", 3e, McGraw Hill Education", "V.K. Pachghare, \"Cryptography and Information Security\", PHI Learning", "Bernard Menezes, \"Network Security and Cryptography\", Cengage Learning, 2014"]}, {"id": "adbms", "code": "PEC362DCOM", "name": "Advanced Databases", "shortName": "Advanced Databases", "category": "Elective III (PEC362)", "group": "pec3", "kind": "theory", "credits": 3, "teaching": "Theory: 03 Hours/Week (09 Hours/Unit)", "exam": "CCE: 30 Marks | End-Semester: 70 Marks", "totalMarks": 100, "prereq": "Database Management Systems (DBMS)", "searchTag": "Advanced DBMS", "objectives": ["Understand advanced DBMS architectures (centralized, distributed, parallel, cloud).", "Develop knowledge of query processing, cost estimation & optimization.", "Acquire understanding of transactions, concurrency control & recovery.", "Learn parallel, distributed & XML database models.", "Understand database security, privacy & modern NoSQL/NewSQL trends."], "outcomes": ["CO1: Analyze and compare various advanced DBMS architectures.", "CO2: Evaluate query execution plans, costs & optimization strategies.", "CO3: Analyze transaction schedules, concurrency control & recovery mechanisms.", "CO4: Design parallel/distributed databases and XML querying mechanisms.", "CO5: Implement database security and evaluate cloud/NoSQL systems."], "units": [{"num": 1, "title": "Advanced DBMS Architecture", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Need for Advanced DBMS, Limitations of Traditional DBMS & Applications", "Centralized, Single-Site & Client-Server Architectures (2-Tier & 3-Tier)", "Client-Server vs Peer-to-Peer Architecture", "Data Distribution: Data Fragmentation & Data Replication", "Parallel Architectures: Shared Memory, Shared Disk & Shared Nothing", "Cloud Database Architecture: DBaaS, Multi-tenant, Scalability & Elasticity"], "caseStudy": "Cloud-Based Hospital Management Database System (ER/EER, Multi-branch, Replication)"}, {"num": 2, "title": "Query Processing and Optimization", "hours": "09 Hours", "cceNote": "Unit Test (6 Marks) • ESE: 14 Marks", "topics": ["Query Processing Overview & Measures of Query Cost", "Selection, Sorting, Join Operations & Expression Evaluation", "Query Processing in Memory", "Query Optimization: Relational Expression Transformation & Statistics Estimation", "Choice of Evaluation Plans & Materialized Views", "Parallel and Distributed Query Processing"], "caseStudy": "Online Retail Management System Analytical Query Optimization"}, {"num": 3, "title": "Transaction Management, Concurrency and Recovery", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Transactions, Serial vs Non-Serial Schedules; Conflict & View Serializability", "Cascading Rollback; Recoverable, Strict & Rigorous Schedules", "Concurrency Control: Lock-Based, Timestamp-Based & Validation-Based Protocols", "Deadlock Handling", "Recovery: Failure Classification, Log-Based Recovery & Write-Ahead Logging (WAL)", "Checkpoints, Concurrent Recovery & ARIES Algorithm"], "caseStudy": "E-Commerce Order Processing System (Concurrency, Isolation & Rollback)"}, {"num": 4, "title": "Advanced Database Models", "hours": "09 Hours", "cceNote": "Assignment / Case Study (6 Marks) • ESE: 14 Marks", "topics": ["Parallel Databases: Speedup, Scale-up, I/O, Inter/Intra-Query & Inter/Intra-Op Parallelism", "Distributed Databases: DDBMS Architecture, Homogeneous vs Heterogeneous, Distributed Concurrency", "XML Technologies: Structure, XML Schema (XSD), DTD & Validation", "XPath, XQuery & FLWOR Expressions", "XML Storage, APIs, Web Services & Web-based XML Applications"], "caseStudy": "Distributed Banking Database System with XML Validation & XPath/XQuery"}, {"num": 5, "title": "Database Security and Recent Trends", "hours": "09 Hours", "cceNote": "Seminar / Open Book Test / Quiz (6 Marks) • ESE: 14 Marks", "topics": ["Database Security Goals (CIA), Authentication & RBAC Authorization Models", "Database Encryption (Column-level & Full-database Encryption)", "Logging, Audit Trails & Database Activity Monitoring (DAM)", "SQL Injection, Privilege Escalation & Insider Threats", "Privacy & Compliance: Data Sanitization, Masking & Anonymization", "Recent Trends: NewSQL, Cloud DB Security, NoSQL Security & AI-Enhanced Security"], "caseStudy": "Secure University Database System with RBAC, Encryption, Audit Logging & SQLi Defense"}], "playlists": [{"title": "Advanced DBMS Playlist", "channel": "Learning Hub", "url": "https://www.youtube.com/playlist?list=PLG-Krptdr5SEPD5-Hfk2bUKvzK2_8X0lA"}, {"title": "Advanced Database Management System", "channel": "Dr. Dibya Jyoti Bora", "url": "https://www.youtube.com/playlist?list=PLLANTs44t4TVFZ6i8fIu0wOBv3FVUMc89"}, {"title": "DBMS Complete Playlist", "channel": "Gate Smashers", "url": "https://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y"}], "officialLinks": [{"label": "NPTEL: Database Management System (IIT Madras)", "url": "https://nptel.ac.in/courses/106106133"}, {"label": "NPTEL: DBMS (IIT Kharagpur / Bombay)", "url": "https://nptel.ac.in/courses/106105175"}, {"label": "NPTEL: DBMS Alt (106106220)", "url": "https://nptel.ac.in/courses/106106220"}, {"label": "NPTEL: noc26_cs72", "url": "https://onlinecourses.nptel.ac.in/noc26_cs72/preview"}, {"label": "NPTEL: noc26_cs09", "url": "https://onlinecourses.nptel.ac.in/noc26_cs09/preview"}], "textBooks": ["Silberschatz, Korth, Sudarshan, \"Database System Concepts\", 7th Edition, McGraw-Hill"], "refBooks": ["Ramakrishnan & Gehrke, \"Database Management Systems\", 3rd Ed., McGraw-Hill", "Elmasri & Navathe, \"Fundamentals of Database Systems\", 7th Ed., Pearson", "Lena Wiese, \"Advanced Data Management: For SQL, NoSQL, Cloud and Distributed Databases\", Springer"]}, {"id": "ir-lab", "code": "PEC363COM (IR)", "name": "Elective III Lab — Information Retrieval", "shortName": "IR Lab", "category": "Elective III Lab (PEC363)", "group": "pec3-lab", "matchElective": "ir", "kind": "lab", "credits": 2, "teaching": "Practical: 04 Hours/Week", "exam": "Term Work: 25 Marks | Practical: 50 Marks", "totalMarks": 75, "prereq": "Companion: PEC362ACOM Information Retrieval", "searchTag": "Information Retrieval Lab Python", "objectives": ["Implement core text indexing, clustering, evaluation metrics, recommendation & PageRank algorithms."], "outcomes": ["Hands-on experience building search, indexing, evaluation & ranking systems."], "labMeta": "Group A: Any THREE assignments • Group B: Mini-Project (Team of 3–4 students).", "labGroups": [{"title": "Group A — Core Assignments (Any THREE)", "rule": "Select any 3 from 1–6", "items": [{"num": "1", "text": "Implement a Conflation-Based Text Document Representation System."}, {"num": "2", "text": "Implement a Single-Pass Clustering System for grouping 4–5 text documents."}, {"num": "3", "text": "Implement a Document Retrieval System Using Inverted File Indexing."}, {"num": "4", "text": "Implement an IR Evaluation System calculating Precision, Recall, F-Measure, and E-Measure."}, {"num": "5", "text": "Implement a Case Study on an IR-Based Recommendation System (Product/Doctor/Music/Price)."}, {"num": "6", "text": "Implement basic PageRank algorithm for ranking web pages."}]}, {"title": "Group B — Mini-Project (Team of 3–4 Students)", "rule": "Pick any one", "items": [{"num": "MP1", "badge": "Team 3-4", "text": "Boolean Retrieval Model Implementation"}, {"num": "MP2", "badge": "Team 3-4", "text": "Web Page Ranking using PageRank Algorithm"}, {"num": "MP3", "badge": "Team 3-4", "text": "Clustering Documents using K-Means"}, {"num": "MP4", "badge": "Team 3-4", "text": "Stop-word Removal and Stemming Analyzer"}]}], "playlists": [{"title": "Information Retrieval System Playlist", "channel": "CSE Simplified", "url": "https://www.youtube.com/playlist?list=PLBy5S55-dId2xOctxWHBIoWXNs2JKTnZJ"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "dva-lab", "code": "PEC363COM (DVA)", "name": "Elective III Lab — Data Visualization & Analytics", "shortName": "DVA Lab", "category": "Elective III Lab (PEC363)", "group": "pec3-lab", "matchElective": "dva", "kind": "lab", "credits": 2, "teaching": "Practical: 04 Hours/Week", "exam": "Term Work: 25 Marks | Practical: 50 Marks", "totalMarks": 75, "prereq": "Companion: PEC362BCOM Data Visualization and Analytics", "searchTag": "Data Visualization Python Tableau", "objectives": ["Perform data wrangling, analytics, text mining, Seaborn/Tableau visualizations, Hadoop/Spark & mini-project."], "outcomes": ["Hands-on proficiency with Pandas, Scikit-Learn, Seaborn, Tableau, Hadoop & Apache Spark."], "labMeta": "Perform 10 assignments (8 from Group A, 2 from Group B) + 1 Mini-Project from Group C • Tools: Linux, Python/R/Scala/Java/Tableau.", "labGroups": [{"title": "Group A — Core Python / Analytics / Visualization (All 8)", "rule": "Complete all 8", "items": [{"num": "A1", "text": "Data Wrangling I (Pandas): Load Kaggle CSV, shape/head/tail/iloc/describe/info, handle missing data, fillna/interpolation, categorical encoding."}, {"num": "A2", "text": "Data Wrangling II ('Academic performance' dataset): replacing values, z-score & Min-Max scaling, pivot tables, melting, stacking/unstacking."}, {"num": "A3", "text": "Data Analytics I: Linear Regression on Boston Housing Dataset (506 samples, 14 features) to predict house prices."}, {"num": "A4", "text": "Data Analytics II: Logistic Regression on Social_Network_Ads.csv + Confusion Matrix (TP/FP/TN/FN, Accuracy, Error, Precision, Recall)."}, {"num": "A5", "text": "Data Analytics III: Simple Naïve Bayes classification on spam mail dataset + full Confusion Matrix metrics."}, {"num": "A6", "text": "Text Analytics: Tokenization, POS Tagging, stop words removal, Stemming, Lemmatization & TF-IDF representation."}, {"num": "A7", "text": "Data Visualization I (Titanic dataset, Seaborn): normal curve, line, scatter, density/contour, correlation, histograms, boxplots & fare distribution."}, {"num": "A8", "text": "Data Visualization II: Visualizing geographic data using Tableau."}]}, {"title": "Group B — Big Data (Any TWO)", "rule": "Select any 2 from 1–3", "items": [{"num": "B1", "text": "Hadoop environment setup: installation, mode config, startup scripts & editing config files."}, {"num": "B2", "text": "Word Count implementation using Hadoop MapReduce."}, {"num": "B3", "text": "Simple program in Scala using Apache Spark framework."}]}, {"title": "Group C — Mini-Project (Team of 3–4 Students)", "rule": "One mini-project covering all listed statements", "items": [{"num": "MP1", "badge": "Team 3-4", "text": "Customer Reviews Sentiment Analysis (positive/negative/neutral) using Python & Scikit-Learn."}, {"num": "MP2", "badge": "Team 3-4", "text": "COVID-19 Vaccination Analytics (India state-wise 1st/2nd dose, male/female vaccinated)."}, {"num": "MP3", "badge": "Team 3-4", "text": "Interactive Dashboard for India COVID-19 Vaccination (grouped bars, top 10, trend line, choropleth map)."}, {"num": "MP4", "badge": "Team 3-4", "text": "Credit Card Fraud Detection (class imbalance handling, classifier, ROC-AUC evaluation & new prediction)."}]}], "playlists": [{"title": "Tableau Tutorial", "channel": "TutorialsPoint", "url": "https://www.youtube.com/playlist?list=PLWPirh4EWFpGXTBu8ldLZGJCUeTMBpJFK"}, {"title": "Data Science & Big Data Analytics", "channel": "Padh Le Yaar", "url": "https://www.youtube.com/playlist?list=PLEKOOqhTgWxGCp2pRk6VTcUGniyktFHfK"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "cns-lab", "code": "PEC363COM (CNS)", "name": "Elective III Lab — Cryptography & Network Security", "shortName": "CNS Lab", "category": "Elective III Lab (PEC363)", "group": "pec3-lab", "matchElective": "cns", "kind": "lab", "credits": 2, "teaching": "Practical: 04 Hours/Week", "exam": "Term Work: 25 Marks | Practical: 50 Marks", "totalMarks": 75, "prereq": "Companion: PEC362CCOM Cryptography and Network Security", "searchTag": "Cryptography Security Lab", "objectives": ["Implement classical/modern ciphers, key exchange, digital signatures, Wireshark analysis, firewall, OpenSSL TLS & mini-project."], "outcomes": ["Practical implementation of cryptographic primitives and network defense tools."], "labMeta": "Complete practicals 1–9 + 1 Mini-Project (10a or 10b).", "labGroups": [{"title": "Laboratory Assignments (1–9)", "rule": "Core CNS practicals", "items": [{"num": "1", "text": "Classical Ciphers: implement Caesar, Playfair, and Vigenère Ciphers (encryption, decryption & limitations)."}, {"num": "2", "text": "Symmetric Key Encryption: implement AES and/or DES algorithm and compare performance & security."}, {"num": "3", "text": "RSA Public Key Cryptography: key generation, encryption & decryption."}, {"num": "4", "text": "Diffie-Hellman Key Exchange: generate shared secret key over insecure channel."}, {"num": "5", "text": "Digital Signature Generation and Verification (message authentication & integrity)."}, {"num": "6", "text": "Packet Analysis using Wireshark: capture live traffic, identify layers, source/dest IP & ports."}, {"num": "7", "text": "Basic Firewall Configuration (Windows Firewall or Linux iptables): allow/block rules & test."}, {"num": "8", "text": "SSL/TLS Self-Signed Certificate Generation using OpenSSL & configure local HTTPS server."}, {"num": "9", "text": "Hashing & HMAC Implementation (e.g., SHA-256 + HMAC) and integrity/auth comparison."}]}, {"title": "Assignment 10 — Mini-Project", "rule": "Choose (a) or (b)", "items": [{"num": "10a", "badge": "Mini-Project", "text": "Crypto + Steganography Secure Communication: encrypt message (AES/RSA) and hide inside an image; receiver extracts & decrypts."}, {"num": "10b", "badge": "Mini-Project", "text": "SQL Injection Attack & Defense Web App: demonstrate vulnerable vs secured version using input validation & prepared statements."}]}], "playlists": [{"title": "Cryptography & Network Security", "channel": "Neso Academy", "url": "https://www.youtube.com/playlist?list=PLBlnK6fEyqRgJU3EsOYDTW7m6SUmW6kII"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "adbms-lab", "code": "PEC363COM (ADBMS)", "name": "Elective III Lab — Advanced Databases", "shortName": "ADBMS Lab", "category": "Elective III Lab (PEC363)", "group": "pec3-lab", "matchElective": "adbms", "kind": "lab", "credits": 2, "teaching": "Practical: 04 Hours/Week", "exam": "Term Work: 25 Marks | Practical: 50 Marks", "totalMarks": 75, "prereq": "Companion: PEC362DCOM Advanced Databases", "searchTag": "Advanced DBMS SQL Lab", "objectives": ["Implement 2-tier architecture, fragmentation, query optimization, isolation levels, recovery & SQL security."], "outcomes": ["Hands-on implementation of distributed queries, concurrency control, recovery & database security."], "labMeta": "List of Assignments: Any SIX from 1–10 • Group B: One Mini-Project (Team of 3–4 students).", "labGroups": [{"title": "Group A — Assignments (Any SIX)", "rule": "Complete any 6 from 1–10", "items": [{"num": "1", "text": "2-tier client-server architecture: create collegedb (Student & Course tables, 5+ records) + front-end CRUD program."}, {"num": "2", "text": "Distributed database: create site1db & site2db and demonstrate horizontal or vertical fragmentation."}, {"num": "3", "text": "Employee management DB: transform SQL to optimized relational algebra, push-down selection/projection & materialized view rewriting."}, {"num": "4", "text": "Distributed sales DB (sales_region1/2/3): global aggregation execution plan & parallel joins/aggregations."}, {"num": "5", "text": "Transaction control & isolation levels in MySQL; observe effect on concurrent transactions."}, {"num": "6", "text": "Simulate log-based recovery techniques after system failures."}, {"num": "7", "text": "Program to check if a given schedule is serial, serializable, or conflict serializable."}, {"num": "8", "text": "Design and simulate recovery algorithm implementing UNDO, REDO, and UNDO-REDO."}, {"num": "9", "text": "Develop a secure database application preventing SQL injection attacks."}, {"num": "10", "text": "Write a program for data encryption and monitoring in database systems."}]}, {"title": "Group B — Mini-Project (Team of 3–4 Students)", "rule": "Pick any one", "items": [{"num": "MP1", "badge": "Team 3-4", "text": "Library Management System (basic distributed concept, query optimization, concurrency, security)."}, {"num": "MP2", "badge": "Team 3-4", "text": "Retail Database System (query optimization, transaction management, recovery, SQLi prevention)."}]}], "playlists": [{"title": "Advanced DBMS Playlist", "channel": "Learning Hub", "url": "https://www.youtube.com/playlist?list=PLG-Krptdr5SEPD5-Hfk2bUKvzK2_8X0lA"}], "officialLinks": [], "textBooks": [], "refBooks": []}, {"id": "green", "code": "MDM371COM", "name": "Green Computing", "shortName": "Green Computing", "category": "MDM (Theory + Practical)", "group": "core", "kind": "hybrid", "credits": 3, "teaching": "Tutorial: 02 Hours/Week (2 Credits) | Practical: 02 Hours/Week (1 Credit)", "exam": "Term Work: 25 Marks | Oral: 25 Marks", "totalMarks": 50, "prereq": "Basic Computing & Networking Concepts", "searchTag": "Green Computing", "objectives": ["Understand environmental impacts of computing technologies.", "Explore sustainable hardware, software, and networking solutions.", "Analyze energy efficiency in modern IT infrastructure.", "Apply Green IT policies and AI-based techniques for sustainable systems."], "outcomes": ["CO1: Explain environmental impacts of computing and need for green IT solutions.", "CO2: Analyze green business processes, enterprise architecture, and sustainable IS.", "CO3: Evaluate energy-efficient techniques used in data centers and networks.", "CO4: Apply sustainability metrics, regulations, and AI approaches for energy optimization."], "units": [{"num": 1, "title": "Fundamentals of Green Computing", "hours": "03 Hours", "cceNote": "Tutorial / Term Work & Oral", "topics": ["Definition, Need & Objectives of Green Computing", "Relationship between Business, IT and Environment", "Energy Consumption in IT Infrastructure & Environmental Impact of IT", "Electronic Waste (E-Waste) & Environmental Effects", "Holistic Green IT Approach, Strategies & Drivers of Adoption", "Energy-Efficient Computing Practices & Sustainable IT Management", "Digitalization to Reduce Paper Consumption & Green Data Usage", "Eco-Friendly Technologies, Green Procurement & Green Supply Chain", "Benefits & Challenges in Implementing Green Computing"], "caseStudy": "Sustainable Campus E-Waste Management System for Replaced Computers"}, {"num": 2, "title": "Green Assets and Modelling", "hours": "03 Hours", "cceNote": "Tutorial / Term Work & Oral", "topics": ["Green Assets: Buildings, Data Centres, Networks & Devices", "Green Business Process Management (Modeling, Optimization, Collaboration)", "Green Enterprise Architecture & Environmental Intelligence", "Green Supply Chains", "Green Information Systems: Design and Development Models"], "caseStudy": "Green Information Systems: Design and Development Model"}, {"num": 3, "title": "Data Centres and Networking", "hours": "03 Hours", "cceNote": "Tutorial / Term Work & Oral", "topics": ["Data Centre Sustainability & Power Usage Effectiveness (PUE) Metrics", "Virtualization: Consolidating Servers and Storage", "Energy-Efficient Networking & Sustainable Protocols", "Green Facility Design: Site Selection, Modular Design & Building Materials", "Power Efficiency: AC vs DC, High-Efficiency UPS & Smart PDUs", "Cooling Optimization: Hot/Cold Aisle Containment, Blanking Panels, Liquid & Free Cooling", "Renewable Energy Integration: On-site Solar/Wind, PPAs & BESS"], "caseStudy": "Cisco AI-Ready Data Center using Nexus Dashboard for Centralized Control"}, {"num": 4, "title": "Compliance, Policies & AI Optimization", "hours": "03 Hours", "cceNote": "Tutorial / Term Work & Oral", "topics": ["Regulations: WEEE Directive, RoHS & Environmental Laws", "Metrics: Measuring, Monitoring & Reporting Energy Consumption", "AI for Sustainable Computing: Energy Monitoring & ML Power Prediction", "AI-Driven Cooling Systems for Green Data Centers", "AI-Based Resource Optimization: Intelligent Scheduling & Smart Power Management"], "caseStudy": "Green IT in Telecom, Banking, Manufacturing & AI-based Data Centers"}, {"num": 5, "title": "AI in Green IT (labeled 'Unit IV' in PDF)", "hours": "03 Hours", "cceNote": "Note: Printed as a duplicate 'Unit IV' on PDF p.93", "topics": ["AI Models to Measure Carbon Footprint", "Smart IoT Sensors with AI for Energy Efficiency", "AI-Enabled Smart Buildings and Smart Campuses", "Green AI: Energy-Efficient ML Models & Reducing Deep Learning Cost", "Model Compression and Efficient AI Algorithms"], "caseStudy": "Campus Energy & Carbon Optimization using Green AI"}], "labMeta": "Assignments: Part A (any 5 of 8) + Part B (any 2 of 4) + Part C (1 Mini-Project, Team of 3–4).", "labGroups": [{"title": "Part A — Practical Assignments (Any FIVE)", "rule": "Select any 5 from 1–8", "items": [{"num": "A1", "text": "Study of Energy Consumption of Computing Devices (idle, editing, browsing, high CPU) & annual estimate."}, {"num": "A2", "text": "Survey & Classification of E-Waste in lab/department (reusable, recyclable, hazardous) & disposal plan."}, {"num": "A3", "text": "Analysis & Optimization of Green Business Processes (minimize paper/energy; diagram optimized workflow)."}, {"num": "A4", "text": "Design of Green Enterprise Architecture incorporating virtualization, cloud & energy-efficient networking."}, {"num": "A5", "text": "Data Center Energy Efficiency Analysis using PUE calculations & improvement suggestions."}, {"num": "A6", "text": "Implementation of Virtualization (multiple VMs on one host) & monitoring resource consolidation."}, {"num": "A7", "text": "Machine Learning-Based Prediction of Energy Consumption using historical regression dataset."}, {"num": "A8", "text": "Development of Energy Monitoring & Visualization Dashboard (UCI Household Power dataset link in PDF)."}]}, {"title": "Part B — Research & Comparative Assignments (Any TWO)", "rule": "Select any 2 from 1–4", "items": [{"num": "B1", "text": "Carbon Footprint Report for computing devices in educational institutions/offices."}, {"num": "B2", "text": "Sustainable Supply Chain Case Study of a well-known IT company."}, {"num": "B3", "text": "Comparative Analysis: Traditional Server Infrastructure vs Cloud-Based Infrastructure."}, {"num": "B4", "text": "Research Report on AI-Based Cooling Technologies in modern data centers."}]}, {"title": "Part C — Mini-Project (Team of 3–4 Students)", "rule": "Pick any one (Tools: Python, Jupyter, Streamlit/Power BI, VirtualBox/VMware, Excel/MATLAB)", "items": [{"num": "MP1", "badge": "Team 3-4", "text": "Computer Lab Energy Audit & Optimization Strategy."}, {"num": "MP2", "badge": "Team 3-4", "text": "Complete Green IT Infrastructure Design & Virtualization Consolidation Simulation."}, {"num": "MP3", "badge": "Team 3-4", "text": "ML-Based Device Energy Prediction & Trend Visualization System."}]}], "playlists": [{"title": "Green Computing Playlist", "channel": "Rohini CSE Tech Talk (RCTT)", "url": "https://www.youtube.com/playlist?list=PLSfXrp7xkmMBV-gPXxMclt4qJqObuoCnZ"}, {"title": "Sustainability in Computer Science 2024", "channel": "TU Wien Informatics", "url": "https://www.youtube.com/playlist?list=PLgT6-EN5L0ZW43GStmrNZ5zpi3sjMXXnk"}, {"title": "Carbon Accounting & Sustainable Designs", "channel": "IIT Kanpur NPTEL", "url": "https://www.youtube.com/playlist?list=PLFW6lRTa1g82Xq7Y_sViTtwgQh-2jvMUJ"}], "officialLinks": [{"label": "NPTEL: Green Computing (IIT Kharagpur)", "url": "https://onlinecourses.nptel.ac.in/noc20_cs79/preview"}, {"label": "NPTEL: Cloud Computing (IIT Kharagpur)", "url": "https://onlinecourses.nptel.ac.in/noc23_cs18/preview"}, {"label": "NPTEL: Internet of Things (IIT Kharagpur)", "url": "https://onlinecourses.nptel.ac.in/noc23_cs06/preview"}, {"label": "NPTEL: Sustainable Engineering (IIT Madras)", "url": "https://onlinecourses.nptel.ac.in/noc22_ce95/preview"}], "textBooks": ["Hwaiyu Geng, \"Data Center Handbook\", 2nd Ed., John Wiley & Sons, 2014", "San Murugesan & G. R. Gangadharan, \"Harnessing Green IT: Principles and Practices\", Wiley/IEEE Press, 2012", "Bhuvan Unhelkar, \"Green IT Strategies and Applications\", CRC Press, 2011"], "refBooks": ["Carl Spathis & Kevin Curran, \"Green Computing: Tools and Techniques\", CRC Press, 2012", "Bud E. Smith, \"Green Data Centers: Steps for the Journey\", Prentice Hall / IBM Press, 2009", "Jorge Marx Gómez et al., \"Green IT: Technologies and Applications\", Springer, 2012"]}, {"id": "solar", "code": "VSE372COM", "name": "Solar Technology and Maintenance", "shortName": "Solar Technology (VSE)", "category": "VSE (Practical)", "group": "core", "kind": "lab", "credits": 1, "teaching": "Practical: 02 Hours/Week", "exam": "Term Work: 50 Marks", "totalMarks": 50, "prereq": "Basic Physics (electricity, magnetism, semiconductors, light/energy), Basic Electrical/Electronics", "searchTag": "Solar PV System", "objectives": ["Safely install, wire, and commission basic solar PV systems while measuring key parameters.", "Analyze environmental and operational factors affecting solar efficiency and diagnose faults.", "Evaluate maintenance and troubleshooting procedures for solar PV components.", "Create practical solutions or documentation for improving solar performance via mini-projects."], "outcomes": ["CO1: Apply safe installation, wiring, commissioning & performance measurement of solar PV systems.", "CO2: Analyze environmental/operational factors on PV efficiency & diagnose common faults.", "CO3: Evaluate maintenance & troubleshooting procedures for solar PV systems.", "CO4: Create practical documentation/solutions to improve solar performance."], "labMeta": "Rules: Experiments 1, 2 & 10 are COMPULSORY • Any 2 from 3–5 • Any 3 from 6–9.", "labGroups": [{"title": "Practical Experiments (1–10)", "rule": "1, 2 & 10 Compulsory | Any 2 of 3–5 | Any 3 of 6–9", "items": [{"num": "1", "badge": "Compulsory", "text": "Measurement of solar irradiance using pyranometer/lux meter at different times & angles. Assignment: 1-day rooftop survey & 100W panel daily energy calculation."}, {"num": "2", "badge": "Compulsory", "text": "Plot I-V and P-V characteristics of solar PV module under varying light & temperature. Assignment: Cloudy/rainy day simulation & annual Pune climate loss."}, {"num": "3", "text": "Survey & Comparative Analysis of Grid-Tied, Hybrid, and Off-Grid Solar PV installations (2–3 real/virtual sites)."}, {"num": "4", "text": "Series & parallel connection of PV modules & mismatch observation. Assignment: 12V/24V array design with fuse/diode protection."}, {"num": "5", "text": "Installation & wiring of standalone solar PV system (PV → Charge Controller → Battery → Load/Inverter). Assignment: 100W BOM, earthing & IEC cable sizing."}, {"num": "6", "text": "Preventive maintenance: cleaning, visual inspection, corrosion/loose connection check & 6-month maintenance cost schedule."}, {"num": "7", "text": "Grid-tied solar PV maintenance: inverter health, performance monitoring, fault diagnosis & monthly/quarterly/annual schedule."}, {"num": "8", "text": "Mounting structure assembly: rooftop/ground mount, tilt & stability. Assignment: wind load & cost for 5kW Pune residential frame."}, {"num": "9", "text": "IoT-Based Real-Time Solar PV System Monitoring and Performance Dashboard."}, {"num": "10", "badge": "Compulsory", "text": "Industrial Visit to Solar Energy Facility in Pune Region: hands-on O&M learning."}]}], "playlists": [{"title": "Solar Photovoltaics: Fundamental Tech & Apps", "channel": "NPTEL IIT Roorkee", "url": "https://www.youtube.com/playlist?list=PLLy_2iUCG87Dxsmc322YcSuNl_KCEbqPl"}, {"title": "Solar Photovoltaics: Principles & Materials (Prof. Ashish Garg)", "channel": "NPTEL IIT Kanpur", "url": "https://www.youtube.com/playlist?list=PLFW6lRTa1g83uUSWpXcu-jXS32_RSXfVc"}, {"title": "Solar Photovoltaic System Design", "channel": "NPTEL IIT Roorkee", "url": "https://www.youtube.com/playlist?list=PLLy_2iUCG87B62LVlVrunfxwPzfIOq1I-"}], "officialLinks": [{"label": "NPTEL: Solar Photovoltaics (noc24_ph26)", "url": "https://onlinecourses.nptel.ac.in/noc24_ph26/preview"}, {"label": "SkillCat Free Solar Installation Training", "url": "https://www.skillcatapp.com/solar-installation-training"}], "textBooks": ["S. P. Sukhatme, \"Solar Energy\"", "C. S. Solanki, \"Solar Photovoltaics\"", "D. P. Kothari et al., \"Renewable Energy Sources\"", "G. D. Rai, \"Non-Conventional Energy Sources\"", "H. P. Garg, \"Solar Energy Utilization\""], "refBooks": ["Chetan Singh Solanki, \"Solar Photovoltaic Technology and Systems: A Manual\"", "L. Ashok Kumar & K. Mohana Sundaram, \"Solar PV System: Design, Installation, O&M\"", "Duffie, Beckman & Blair, \"Solar Engineering of Thermal Processes, PV & Wind\", 5th Ed."]}]};
+
+    // Persistence helpers (works 100% offline in Chrome/mobile)
+    const STORE_KEY = "sppu_te_sem6_hub_v1";
+    const defaultState = {
+      done: {},          // { "ml:1:0": true }
+      notes: {},         // { "ml": "..." }
+      elective2: "qc",   // qc | ds | uxui | sp
+      elective3: "cns",  // ir | dva | cns | adbms
+      onlyMySem: false,
+      theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+      view: "home",      // home | playlists | tools | <courseId>
+      tab: "syllabus"    // syllabus | labs | resources | info
+    };
+
+    let state = { ...defaultState };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        state = { ...defaultState, ...saved, done: saved.done || {}, notes: saved.notes || {} };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    // Smart per-point link builders (always fresh, never 404)
+    function ytSearchUrl(courseTag, topicText) {
+      const q = `${courseTag} ${cleanQuery(topicText)} lecture`;
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+    }
+    function pptSearchUrl(courseTag, topicText) {
+      const q = `${courseTag} ${cleanQuery(topicText)} filetype:ppt OR filetype:pptx`;
+      return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+    }
+    function slideShareUrl(courseTag, topicText) {
+      const q = `${courseTag} ${cleanQuery(topicText)}`;
+      return `https://www.slideshare.net/search/slideshow?searchfrom=header&q=${encodeURIComponent(q)}`;
+    }
+    function codeSearchUrl(courseTag, text) {
+      const q = `${courseTag} ${cleanQuery(text)} github OR geeksforgeeks`;
+      return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+    }
+    function cleanQuery(str) {
+      return String(str || "")
+        .replace(/\(.*?\)/g, " ")
+        .replace(/[:;|,/–—•→]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 95);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Course keys & progress calculation
+    function getCourseKeys(course) {
+      const keys = [];
+      if (course.units) {
+        course.units.forEach(u => {
+          u.topics.forEach((_, ti) => keys.push(`${course.id}:u${u.num}:${ti}`));
+        });
+      }
+      if (course.labGroups) {
+        course.labGroups.forEach((g, gi) => {
+          g.items.forEach((_, ii) => keys.push(`${course.id}:l${gi}:${ii}`));
+        });
+      }
+      return keys;
+    }
+
+    function getCourseProgress(course) {
+      const keys = getCourseKeys(course);
+      if (!keys.length) return { done: 0, total: 0, pct: 0 };
+      const done = keys.filter(k => state.done[k]).length;
+      return { done, total: keys.length, pct: Math.round((done / keys.length) * 100) };
+    }
+
+    function isCourseSelected(course) {
+      if (course.group === "core") return true;
+      if (course.group === "pec2") return course.id === state.elective2;
+      if (course.group === "pec3") return course.id === state.elective3;
+      if (course.group === "pec3-lab") return course.matchElective === state.elective3;
+      return true;
+    }
+
+    function getMyOverallProgress() {
+      let done = 0, total = 0;
+      DATA.courses.filter(isCourseSelected).forEach(c => {
+        const p = getCourseProgress(c);
+        done += p.done;
+        total += p.total;
+      });
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    // Sidebar rendering
+    function renderSidebar() {
+      const sb = document.getElementById("sidebar");
+      const overall = getMyOverallProgress();
+      let html = `
+        <div style="padding:4px 8px 10px;">
+          <div class="progress-label"><span>My Sem VI Progress</span><span>${overall.pct}%</span></div>
+          <div class="progress-track" style="margin-top:5px;"><div class="progress-fill" style="width:${overall.pct}%"></div></div>
+          <div style="font-size:10.5px;color:var(--text-soft);margin-top:4px;">${overall.done} / ${overall.total} items completed</div>
+        </div>
+        <button class="nav-btn ${state.view === "home" ? "active" : ""}" onclick="goView('home')">
+          <span class="nav-left">🏠 <span class="nav-label">Dashboard & Structure</span></span>
+        </button>
+        <button class="nav-btn ${state.view === "playlists" ? "active" : ""}" onclick="goView('playlists')">
+          <span class="nav-left">▶️ <span class="nav-label">All Playlists Directory</span></span>
+        </button>
+        <button class="nav-btn ${state.view === "tools" ? "active" : ""}" onclick="goView('tools')">
+          <span class="nav-left">🧮 <span class="nav-label">SGPA & Study Notes</span></span>
+        </button>
+      `;
+
+      const sections = [
+        { label: "Core Courses (Mandatory)", group: "core" },
+        { label: "Elective II (Pick 1)", group: "pec2" },
+        { label: "Elective III (Pick 1)", group: "pec3" },
+        { label: "Elective III Labs", group: "pec3-lab" }
+      ];
+
+      sections.forEach(sec => {
+        const items = DATA.courses.filter(c => c.group === sec.group);
+        html += `<div class="sidebar-section">${sec.label}</div>`;
+        items.forEach(c => {
+          const p = getCourseProgress(c);
+          const selected = isCourseSelected(c);
+          const icon = c.kind === "lab" ? "🧪" : (c.kind === "hybrid" ? "🌿" : "📘");
+          const dimmedClass = state.onlyMySem && !selected ? "dimmed" : "";
+          html += `
+            <button class="nav-btn ${state.view === c.id ? "active" : ""} ${dimmedClass}" onclick="goView('${c.id}')">
+              <span class="nav-left">${icon} <span class="nav-label">${escapeHtml(c.shortName)}</span></span>
+              <span class="nav-pct">${p.pct}%</span>
+            </button>
+          `;
+        });
+      });
+
+      sb.innerHTML = html;
+    }
+
+    // Navigation
+    function goView(view, tab) {
+      state.view = view;
+      const c = DATA.courses.find(x => x.id === view);
+      if (tab) {
+        state.tab = tab;
+      } else if (c) {
+        state.tab = c.kind === "lab" ? "labs" : "syllabus";
+      }
+      saveState();
+      closeMobileMenu();
+      render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function openMobileMenu() {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    }
+    function closeMobileMenu() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("backdrop").classList.remove("open");
+    }
+
+    // Render Home Dashboard
+    function renderHome() {
+      const overall = getMyOverallProgress();
+      const pec2Opts = DATA.courses.filter(c => c.group === "pec2");
+      const pec3Opts = DATA.courses.filter(c => c.group === "pec3");
+      const visibleCourses = state.onlyMySem ? DATA.courses.filter(isCourseSelected) : DATA.courses;
+
+      return `
+        <section class="hero">
+          <div class="hero-eyebrow">🎓 Savitribai Phule Pune University • TE Computer Engineering (2024 Pattern)</div>
+          <h1>Semester VI Student Study Hub</h1>
+          <p>Strictly Semester VI only (Semester V removed). Every single syllabus topic, case study, and lab experiment includes one-click <strong>YouTube video</strong>, <strong>PPT/PPTX</strong>, and <strong>SlideShare</strong> links, verified lecture playlists, official NPTEL links, and offline progress tracking.</p>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Credits</div>
+            <div class="stat-val">22</div>
+            <div class="stat-sub">NEP-2020 Compliant</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Marks</div>
+            <div class="stat-val">700</div>
+            <div class="stat-sub">CCE 120 • ESE 280 • Lab 300</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Load</div>
+            <div class="stat-val">9 Courses</div>
+            <div class="stat-sub">18 Total Entries Covered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">My Progress</div>
+            <div class="stat-val">${overall.pct}%</div>
+            <div class="stat-sub">${overall.done} / ${overall.total} items done</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span>🎯 Configure My Semester VI Electives</span>
+            <button class="toggle-pill" onclick="toggleOnlyMySem()">
+              ${state.onlyMySem ? "✅ Showing My 9 Courses Only" : "👁️ Showing All 18 Entries (Filter Mine)"}
+            </button>
+          </div>
+          <div class="picker-grid">
+            <div class="field">
+              <label for="selE2">Programme Elective II (PEC361COM)</label>
+              <select id="selE2" onchange="setElective('e2', this.value)">
+                ${pec2Opts.map(c => `<option value="${c.id}" ${state.elective2 === c.id ? "selected" : ""}>${c.code} — ${c.name}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="selE3">Programme Elective III & Lab (PEC362 / 363)</label>
+              <select id="selE3" onchange="setElective('e3', this.value)">
+                ${pec3Opts.map(c => `<option value="${c.id}" ${state.elective3 === c.id ? "selected" : ""}>${c.code} — ${c.name}</option>`).join("")}
+              </select>
+            </div>
+            <div style="font-size:12px;color:var(--text-soft);padding-bottom:6px;">
+              Auto-links matching <strong>Elective III Lab</strong>. Saved locally in browser.
+            </div>
+          </div>
+        </section>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;">
+          <h2 style="margin:0;font-size:17px;">${state.onlyMySem ? "My Active Semester VI Courses (9)" : "All Semester VI Courses, Labs & Electives (18)"}</h2>
+          <span style="font-size:12px;color:var(--text-soft);">Click any card to open topics, YT videos & PPTs</span>
+        </div>
+
+        <section class="course-grid">
+          ${visibleCourses.map(c => {
+            const p = getCourseProgress(c);
+            const mine = isCourseSelected(c);
+            return `
+              <div class="course-card" onclick="goView('${c.id}')">
+                <div class="badge-row">
+                  <span class="badge code">${escapeHtml(c.code)}</span>
+                  <span class="badge ${c.kind === 'lab' ? 'lab' : ''}">${c.credits} Cr • ${c.totalMarks}M</span>
+                  ${mine && c.group !== 'core' ? '<span class="badge ok">★ My Elective</span>' : ''}
+                </div>
+                <h3>${escapeHtml(c.name)}</h3>
+                <div class="course-card-meta">${escapeHtml(c.exam)}</div>
+                <div style="margin-top:auto;">
+                  <div class="progress-label"><span>${p.done}/${p.total} done</span><span>${p.pct}%</span></div>
+                  <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${p.pct}%"></div></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span>📋 Official Curriculum Structure — Semester VI (2024 Pattern)</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course Name</th>
+                  <th>Type</th>
+                  <th>TH / Tut / PR</th>
+                  <th>CCE</th>
+                  <th>ESE</th>
+                  <th>TW / PR / OR</th>
+                  <th>Total</th>
+                  <th>Credits</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${DATA.summary.map(r => `
+                  <tr>
+                    <td><strong>${r.code}</strong></td>
+                    <td>${r.name}</td>
+                    <td><span class="badge">${r.type}</span></td>
+                    <td>${r.th || "-"} / ${r.tut || "-"} / ${r.pr || "-"}</td>
+                    <td>${r.cce || "-"}</td>
+                    <td>${r.ese || "-"}</td>
+                    <td>${r.tw || "-"} / ${r.prac || "-"} / ${r.oral || "-"}</td>
+                    <td><strong>${r.total}</strong></td>
+                    <td><strong>${r.credits}</strong></td>
+                  </tr>
+                `).join("")}
+                <tr style="background:var(--surface-2);font-weight:700;">
+                  <td colspan="3">TOTAL (Semester VI)</td>
+                  <td>13 / 2 / 14</td>
+                  <td>120</td>
+                  <td>280</td>
+                  <td>150 / 100 / 50</td>
+                  <td>700</td>
+                  <td>22</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice" style="margin-top:12px;margin-bottom:0;">
+            <strong>📝 Exam Scheme Quick Guide (from SPPU PDF pp. 6–8):</strong> Each 100-mark theory subject splits into <strong>CCE (30 Marks)</strong> — Unit Test 12M (Units 1–2, 6M each) + Assignments/Case Study 12M (Units 3–4, 6M each) + Seminar/Open Book Test/Quiz 6M (Unit 5) — and <strong>ESE (70 Marks)</strong> (14 Marks per Unit × 5 Units, Bloom's Taxonomy). Case studies are internal CCE only and excluded from ESE.
+          </div>
+        </section>
+      `;
+    }
+
+    // Render Single Course Detail
+    function renderCourse(course) {
+      const p = getCourseProgress(course);
+      const hasUnits = course.units && course.units.length > 0;
+      const hasLabs = course.labGroups && course.labGroups.length > 0;
+
+      const tabs = [];
+      if (hasUnits) tabs.push({ id: "syllabus", label: `📚 Syllabus & Links (${course.units.length} Units)` });
+      if (hasLabs) tabs.push({ id: "labs", label: "🧪 Practical Assignments" });
+      tabs.push({ id: "resources", label: `🎬 Playlists, PPTs & Books` });
+      tabs.push({ id: "info", label: "🎯 Objectives & COs" });
+
+      if (!tabs.some(t => t.id === state.tab)) state.tab = tabs[0].id;
+
+      let tabContent = "";
+      if (state.tab === "syllabus" && hasUnits) {
+        tabContent = `
+          <div class="notice">
+            <strong>How per-point links work:</strong> Click <strong>▶ YT</strong> for exact topic lecture videos on YouTube, <strong>📊 PPT</strong> for downloadable PowerPoint (<code>.ppt/.pptx</code>) search results, or <strong>📑 Slides</strong> for SlideShare decks — every syllabus line stays 100% live with zero broken links. Full verified course playlists are in the <strong>Playlists, PPTs & Books</strong> tab.
+          </div>
+          <div class="jump-pills">
+            ${course.units.map(u => `<button class="jump-pill" onclick="jumpToUnit('unit-${u.num}')">Unit ${u.num} (${u.hours})</button>`).join("")}
+            <button class="jump-pill" onclick="expandCollapseAll(true)">Expand All</button>
+            <button class="jump-pill" onclick="expandCollapseAll(false)">Collapse All</button>
+          </div>
+          ${course.units.map(u => {
+            const uKeys = u.topics.map((_, ti) => `${course.id}:u${u.num}:${ti}`);
+            const uDone = uKeys.filter(k => state.done[k]).length;
+            const uPct = uKeys.length ? Math.round((uDone / uKeys.length) * 100) : 0;
+            return `
+              <div class="unit-card" id="unit-${u.num}">
+                <div class="unit-head" onclick="this.parentElement.classList.toggle('collapsed')">
+                  <div class="unit-title-wrap">
+                    <span class="unit-num">U${u.num}</span>
+                    <div>
+                      <div class="unit-title">${escapeHtml(u.title)}</div>
+                      <div class="unit-sub">${escapeHtml(u.hours)} • ${escapeHtml(u.cceNote || "")}</div>
+                    </div>
+                  </div>
+                  <div class="unit-right">
+                    <span class="badge ${uPct === 100 ? 'ok' : ''}">${uDone}/${uKeys.length}</span>
+                    <span style="font-size:12px;color:var(--text-soft);">▾</span>
+                  </div>
+                </div>
+                <div class="unit-body">
+                  <div class="unit-toolbar">
+                    <span>Unit Progress: <strong>${uPct}%</strong></span>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <a class="res-link res-yt" target="_blank" rel="noopener" href="${ytSearchUrl(course.searchTag, u.title)}">▶ Unit YT Lectures</a>
+                      <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(course.searchTag, u.title)}">📊 Unit PPT</a>
+                      <button class="mini-btn" onclick="markUnit('${course.id}', ${u.num}, true)">✓ Mark All</button>
+                      <button class="mini-btn" onclick="markUnit('${course.id}', ${u.num}, false)">↺ Reset</button>
+                    </div>
+                  </div>
+                  ${u.topics.map((t, ti) => {
+                    const key = `${course.id}:u${u.num}:${ti}`;
+                    const checked = !!state.done[key];
+                    return `
+                      <div class="topic-row ${checked ? 'done' : ''}">
+                        <div class="topic-left">
+                          <input type="checkbox" class="topic-check" ${checked ? 'checked' : ''} onchange="toggleDone('${key}')" aria-label="Mark completed" />
+                          <div class="topic-text">${escapeHtml(t)}</div>
+                        </div>
+                        <div class="topic-links">
+                          <a class="res-link res-yt" target="_blank" rel="noopener" href="${ytSearchUrl(course.searchTag, t)}" title="YouTube video lectures for this topic">▶ YT</a>
+                          <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(course.searchTag, t)}" title="Downloadable PPT/PPTX slides for this topic">📊 PPT</a>
+                          <a class="res-link res-sl" target="_blank" rel="noopener" href="${slideShareUrl(course.searchTag, t)}" title="SlideShare presentations for this topic">📑 Slides</a>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                  ${u.caseStudy ? `
+                    <div class="case-study">
+                      <div><strong>💼 Case Study (CCE Internal Only):</strong> ${escapeHtml(u.caseStudy)}</div>
+                      <div class="topic-links">
+                        <a class="res-link res-yt" target="_blank" rel="noopener" href="${ytSearchUrl(course.searchTag, u.caseStudy)}">▶ YT</a>
+                        <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(course.searchTag, u.caseStudy)}">📊 PPT</a>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else if (state.tab === "labs" && hasLabs) {
+        tabContent = `
+          ${course.labMeta ? `<div class="notice"><strong>📋 Lab Guidelines & Rules:</strong> ${escapeHtml(course.labMeta)}</div>` : ""}
+          ${course.labGroups.map((g, gi) => `
+            <div class="unit-card">
+              <div class="unit-head" onclick="this.parentElement.classList.toggle('collapsed')">
+                <div class="unit-title-wrap">
+                  <span class="unit-num">P${gi+1}</span>
+                  <div>
+                    <div class="unit-title">${escapeHtml(g.title)}</div>
+                    <div class="unit-sub">${escapeHtml(g.rule || "")}</div>
+                  </div>
+                </div>
+                <span style="font-size:12px;color:var(--text-soft);">▾</span>
+              </div>
+              <div class="unit-body">
+                ${g.items.map((it, ii) => {
+                  const key = `${course.id}:l${gi}:${ii}`;
+                  const checked = !!state.done[key];
+                  return `
+                    <div class="topic-row ${checked ? 'done' : ''}">
+                      <div class="topic-left">
+                        <input type="checkbox" class="topic-check" ${checked ? 'checked' : ''} onchange="toggleDone('${key}')" />
+                        <div class="topic-text">
+                          <strong>#${escapeHtml(it.num)}</strong>
+                          ${it.badge ? `<span class="badge warn" style="margin-left:4px;">${escapeHtml(it.badge)}</span>` : ""}
+                          — ${escapeHtml(it.text)}
+                        </div>
+                      </div>
+                      <div class="topic-links">
+                        <a class="res-link res-yt" target="_blank" rel="noopener" href="${ytSearchUrl(course.searchTag, it.text)}">▶ Demo YT</a>
+                        <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(course.searchTag, it.text)}">📊 PPT</a>
+                        <a class="res-link res-sl" target="_blank" rel="noopener" href="${codeSearchUrl(course.searchTag, it.text)}">💻 Guide</a>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+        `;
+      } else if (state.tab === "resources") {
+        tabContent = `
+          <div class="card">
+            <div class="card-title"><span>▶️ Verified YouTube Lecture Playlists</span></div>
+            <div class="res-grid">
+              ${(course.playlists || []).map(pl => `
+                <div class="pl-card">
+                  <div>
+                    <div class="pl-title">${escapeHtml(pl.title)}</div>
+                    <div class="pl-channel">Channel: ${escapeHtml(pl.channel)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <a class="res-link res-yt" target="_blank" rel="noopener" href="${pl.url}">▶ Open Playlist ↗</a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(course.name, 'SPPU full syllabus notes')}">📊 Search Full-Subject PPT Decks</a>
+              <a class="res-link res-sl" target="_blank" rel="noopener" href="${slideShareUrl(course.name, 'SPPU notes')}">📑 Search SlideShare Full Notes</a>
+            </div>
+          </div>
+
+          ${(course.officialLinks && course.officialLinks.length) ? `
+            <div class="card">
+              <div class="card-title"><span>🌐 Official NPTEL / MOOC / eBook Links (from SPPU PDF)</span></div>
+              <ul style="margin:0;padding-left:18px;font-size:13.5px;display:grid;gap:6px;">
+                ${course.officialLinks.map(l => `<li><a target="_blank" rel="noopener" href="${l.url}">${escapeHtml(l.label)} ↗</a></li>`).join("")}
+              </ul>
+              ${course.note ? `<p style="font-size:12px;color:var(--text-soft);margin:10px 0 0;"><em>Note: ${escapeHtml(course.note)}</em></p>` : ""}
+            </div>
+          ` : (course.note ? `<div class="notice">${escapeHtml(course.note)}</div>` : "")}
+
+          ${(course.textBooks?.length || course.refBooks?.length) ? `
+            <div class="card">
+              <div class="card-title"><span>📖 Textbooks & Reference Books (SPPU Official List)</span></div>
+              ${course.textBooks?.length ? `
+                <h4 style="margin:0 0 6px;font-size:13px;color:var(--accent);">Text Books</h4>
+                <ol style="margin:0 0 12px;padding-left:20px;font-size:13px;display:grid;gap:4px;">
+                  ${course.textBooks.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+                </ol>
+              ` : ""}
+              ${course.refBooks?.length ? `
+                <h4 style="margin:0 0 6px;font-size:13px;color:var(--accent);">Reference Books</h4>
+                <ol style="margin:0;padding-left:20px;font-size:13px;display:grid;gap:4px;">
+                  ${course.refBooks.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+                </ol>
+              ` : ""}
+            </div>
+          ` : ""}
+        `;
+      } else {
+        tabContent = `
+          <div class="card">
+            <div class="card-title"><span>🎯 Course Objectives</span></div>
+            <ol style="margin:0;padding-left:20px;font-size:13.5px;display:grid;gap:5px;">
+              ${(course.objectives || []).map(o => `<li>${escapeHtml(o)}</li>`).join("")}
+            </ol>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>✅ Course Outcomes (COs)</span></div>
+            <ul style="margin:0;padding-left:20px;font-size:13.5px;display:grid;gap:5px;">
+              ${(course.outcomes || []).map(o => `<li>${escapeHtml(o)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>📝 Personal Notes / Important Viva Questions (${escapeHtml(course.code)})</span></div>
+            <div class="field">
+              <textarea rows="5" placeholder="Write formulas, exam tips, important diagrams, or viva notes for ${escapeHtml(course.shortName)} (auto-saved offline)..." oninput="saveNote('${course.id}', this.value)">${escapeHtml(state.notes[course.id] || "")}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="course-header">
+          <div class="badge-row">
+            <span class="badge code">${escapeHtml(course.code)}</span>
+            <span class="badge">${escapeHtml(course.category)}</span>
+            <span class="badge ok">${course.credits} Credits</span>
+          </div>
+          <h1>${escapeHtml(course.name)}</h1>
+          <div class="meta-chips">
+            <span class="meta-chip">⏱️ ${escapeHtml(course.teaching)}</span>
+            <span class="meta-chip">📝 ${escapeHtml(course.exam)}</span>
+            <span class="meta-chip">🔗 Prereq: ${escapeHtml(course.prereq)}</span>
+          </div>
+          <div class="progress-label"><span>Course Progress</span><span>${p.done} / ${p.total} completed (${p.pct}%)</span></div>
+          <div class="progress-track" style="margin-top:5px;"><div class="progress-fill" style="width:${p.pct}%"></div></div>
+        </section>
+
+        <nav class="tabs">
+          ${tabs.map(t => `<button class="tab-btn ${state.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">${t.label}</button>`).join("")}
+        </nav>
+
+        ${tabContent}
+      `;
+    }
+
+    // All Verified Playlists Directory
+    function renderPlaylists() {
+      return `
+        <section class="card">
+          <div class="card-title"><span>▶️ Complete Verified Semester VI Playlist Directory</span></div>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:0;">One-stop list of curated YouTube playlists (Gate Smashers, NPTEL, Qiskit, Martin Kleppmann, MIT 6.824, Neso Academy, Figma, codebasics, etc.) and official SPPU PPT searches for every Semester VI course.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Verified YouTube Playlists</th>
+                  <th>Quick PPT</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${DATA.courses.map(c => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.code)}</strong><br><span style="font-size:12px;color:var(--text-soft);">${escapeHtml(c.shortName)}</span></td>
+                    <td>
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        ${(c.playlists || []).map(pl => `<a class="res-link res-yt" target="_blank" rel="noopener" href="${pl.url}">▶ ${escapeHtml(pl.channel)}: ${escapeHtml(pl.title)}</a>`).join("")}
+                      </div>
+                    </td>
+                    <td>
+                      <a class="res-link res-ppt" target="_blank" rel="noopener" href="${pptSearchUrl(c.name, 'lecture slides')}">📊 PPT</a>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    // Tools: SGPA Estimator + Backup/Restore + Quick Notes
+    function renderTools() {
+      const calcRows = [
+        { name: "Machine Learning (PCC351COM)", cr: 4, max: 100, def: 72 },
+        { name: "Software Engg & Modelling (PCC352COM)", cr: 3, max: 100, def: 74 },
+        { name: "Machine Learning Lab (PCC353COM)", cr: 2, max: 75, def: 62 },
+        { name: "SE & Modelling Lab (PCC354COM)", cr: 1, max: 50, def: 42 },
+        { name: "Elective II (PEC361COM)", cr: 3, max: 100, def: 75 },
+        { name: "Elective III (PEC362COM)", cr: 3, max: 100, def: 74 },
+        { name: "Elective III Lab (PEC363COM)", cr: 2, max: 75, def: 63 },
+        { name: "Green Computing (MDM371COM)", cr: 3, max: 50, def: 43 },
+        { name: "Solar Tech & Maintenance (VSE372COM)", cr: 1, max: 50, def: 44 }
+      ];
+      return `
+        <section class="card">
+          <div class="card-title"><span>🧮 SPPU Semester VI SGPA Estimator (22 Credits)</span></div>
+          <p style="font-size:12.5px;color:var(--text-soft);margin-top:0;">Enter your expected total marks per course (standard SPPU 10-point scale approximation: O=10 [80%+], A+=9 [70%+], A=8 [60%+], B+=7 [55%+], B=6 [50%+], C=5 [45%+], P=4 [40%+], F=0).</p>
+          <div class="calc-grid" style="font-weight:700;color:var(--text-soft);font-size:11.5px;text-transform:uppercase;">
+            <div>Course</div><div>Credits</div><div>Marks</div><div>Grade</div>
+          </div>
+          <div id="sgpaRows">
+            ${calcRows.map((r, i) => `
+              <div class="calc-grid">
+                <div>${r.name}</div>
+                <div>${r.cr}</div>
+                <div><input type="number" min="0" max="${r.max}" value="${r.def}" data-cr="${r.cr}" data-max="${r.max}" class="sgpa-in" style="width:76px;padding:5px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" oninput="calcSGPA()" /> <span style="font-size:11px;color:var(--text-soft);">/${r.max}</span></div>
+                <div id="grade-${i}" style="font-weight:700;">—</div>
+              </div>
+            `).join("")}
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:10px;background:var(--accent-bg);border:1px solid var(--accent-border);">
+            <div><strong>Estimated SGPA:</strong> <span id="sgpaOut" style="font-size:22px;font-weight:800;color:var(--accent);margin-left:6px;">—</span></div>
+            <div id="sgpaPct" style="font-size:13px;color:var(--text-muted);font-weight:600;"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span>📝 Scratchpad Notes (Offline Auto-Save)</span></div>
+          <div class="field">
+            <textarea rows="5" placeholder="Save exam dates, roll numbers, viva hints, project links..." oninput="saveNote('_general', this.value)">${escapeHtml(state.notes._general || "")}</textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span>💾 Progress Backup & Reset</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="icon-btn" onclick="exportProgress()">⬇️ Export Progress JSON</button>
+            <label class="icon-btn" style="cursor:pointer;">
+              ⬆️ Import Progress JSON
+              <input type="file" accept=".json" style="display:none" onchange="importProgress(event)" />
+            </label>
+            <button class="icon-btn" onclick="resetAllProgress()" style="color:var(--yt-text);border-color:var(--yt-border);">🗑️ Reset All Checkboxes</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function scoreToGrade(pct) {
+      if (pct >= 80) return ["O", 10];
+      if (pct >= 70) return ["A+", 9];
+      if (pct >= 60) return ["A", 8];
+      if (pct >= 55) return ["B+", 7];
+      if (pct >= 50) return ["B", 6];
+      if (pct >= 45) return ["C", 5];
+      if (pct >= 40) return ["P", 4];
+      return ["F", 0];
+    }
+
+    function calcSGPA() {
+      const inputs = document.querySelectorAll(".sgpa-in");
+      if (!inputs.length) return;
+      let weighted = 0, totalCr = 0, gotM = 0, maxM = 0;
+      inputs.forEach((el, i) => {
+        const cr = Number(el.dataset.cr);
+        const mx = Number(el.dataset.max);
+        let val = Number(el.value);
+        if (isNaN(val)) val = 0;
+        if (val > mx) val = mx;
+        if (val < 0) val = 0;
+        const pct = (val / mx) * 100;
+        const [g, gp] = scoreToGrade(pct);
+        const gEl = document.getElementById(`grade-${i}`);
+        if (gEl) gEl.textContent = `${g} (${gp})`;
+        weighted += gp * cr;
+        totalCr += cr;
+        gotM += val;
+        maxM += mx;
+      });
+      const sgpa = totalCr ? (weighted / totalCr).toFixed(2) : "0.00";
+      document.getElementById("sgpaOut").textContent = sgpa;
+      document.getElementById("sgpaPct").textContent = `Total: ${gotM} / ${maxM} (${((gotM / maxM) * 100).toFixed(1)}%)`;
+    }
+
+    // Actions
+    function toggleDone(key) {
+      state.done[key] = !state.done[key];
+      saveState();
+      render();
+    }
+    function markUnit(courseId, unitNum, flag) {
+      const c = DATA.courses.find(x => x.id === courseId);
+      const u = c.units.find(x => x.num === unitNum);
+      u.topics.forEach((_, ti) => { state.done[`${courseId}:u${unitNum}:${ti}`] = flag; });
+      saveState();
+      render();
+    }
+    function setTab(tab) {
+      state.tab = tab;
+      saveState();
+      render();
+    }
+    function setElective(which, val) {
+      if (which === "e2") state.elective2 = val;
+      if (which === "e3") state.elective3 = val;
+      saveState();
+      render();
+    }
+    function toggleOnlyMySem() {
+      state.onlyMySem = !state.onlyMySem;
+      saveState();
+      render();
+    }
+    function jumpToUnit(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove("collapsed");
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    function expandCollapseAll(expand) {
+      document.querySelectorAll(".unit-card").forEach(el => {
+        el.classList.toggle("collapsed", !expand);
+      });
+    }
+    function saveNote(k, v) {
+      state.notes[k] = v;
+      saveState();
+    }
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify({ done: state.done, notes: state.notes, elective2: state.elective2, elective3: state.elective3 }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sppu-te-sem6-progress.json";
+      a.click();
+    }
+    function importProgress(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d.done) state.done = d.done;
+          if (d.notes) state.notes = d.notes;
+          if (d.elective2) state.elective2 = d.elective2;
+          if (d.elective3) state.elective3 = d.elective3;
+          saveState();
+          render();
+          alert("Progress imported!");
+        } catch (err) { alert("Invalid JSON file."); }
+      };
+      r.readAsText(f);
+    }
+    function resetAllProgress() {
+      if (confirm("Reset all checked topics & lab assignments?")) {
+        state.done = {};
+        saveState();
+        render();
+      }
+    }
+
+    // Global live search
+    function initSearch() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("searchClear");
+      const results = document.getElementById("searchResults");
+
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.style.display = q ? "block" : "none";
+        if (!q) { results.style.display = "none"; return; }
+
+        const hits = [];
+        DATA.courses.forEach(c => {
+          if ((c.code + " " + c.name).toLowerCase().includes(q)) {
+            hits.push({ title: `${c.code}: ${c.name}`, meta: c.category, action: () => goView(c.id) });
+          }
+          (c.units || []).forEach(u => {
+            u.topics.forEach(t => {
+              if (t.toLowerCase().includes(q) || u.title.toLowerCase().includes(q)) {
+                hits.push({
+                  title: t,
+                  meta: `${c.shortName} • Unit ${u.num}: ${u.title}`,
+                  action: () => { goView(c.id, "syllabus"); setTimeout(() => jumpToUnit(`unit-${u.num}`), 60); }
+                });
+              }
+            });
+            if (u.caseStudy && u.caseStudy.toLowerCase().includes(q)) {
+              hits.push({
+                title: `Case Study: ${u.caseStudy}`,
+                meta: `${c.shortName} • Unit ${u.num}`,
+                action: () => { goView(c.id, "syllabus"); setTimeout(() => jumpToUnit(`unit-${u.num}`), 60); }
+              });
+            }
+          });
+          (c.labGroups || []).forEach(g => {
+            g.items.forEach(it => {
+              if (it.text.toLowerCase().includes(q)) {
+                hits.push({
+                  title: `Lab #${it.num}: ${it.text.slice(0, 95)}`,
+                  meta: `${c.shortName} • ${g.title}`,
+                  action: () => goView(c.id, "labs")
+                });
+              }
+            });
+          });
+        });
+
+        const top = hits.slice(0, 14);
+        window.__searchHits = top;
+        if (!top.length) {
+          results.innerHTML = `<div class="search-item"><div class="search-item-title">No Semester VI matches for "${escapeHtml(q)}"</div></div>`;
+        } else {
+          results.innerHTML = top.map((h, i) => `
+            <div class="search-item" onclick="pickSearch(${i})">
+              <div class="search-item-title">${escapeHtml(h.title)}</div>
+              <div class="search-item-meta">${escapeHtml(h.meta)}</div>
+            </div>
+          `).join("");
+        }
+        results.style.display = "block";
+      });
+
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        clearBtn.style.display = "none";
+        results.style.display = "none";
+      });
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".search-wrap")) results.style.display = "none";
+      });
+    }
+    function pickSearch(i) {
+      document.getElementById("searchResults").style.display = "none";
+      if (window.__searchHits && window.__searchHits[i]) window.__searchHits[i].action();
+    }
+
+    // Main render
+    function render() {
+      applyTheme();
+      renderSidebar();
+      const main = document.getElementById("mainView");
+      let body = "";
+      if (state.view === "home") body = renderHome();
+      else if (state.view === "playlists") body = renderPlaylists();
+      else if (state.view === "tools") body = renderTools();
+      else {
+        const c = DATA.courses.find(x => x.id === state.view);
+        body = c ? renderCourse(c) : renderHome();
+      }
+      body += `
+        <footer class="footer">
+          SPPU TE Computer Engineering (2024 Pattern, NEP-2020) — <strong>Semester VI Only</strong> (w.e.f. AY 2026–27) • Standalone Offline HTML Hub • @ Copyright AB • $tudy€AB
+        </footer>
+      `;
+      main.innerHTML = body;
+      if (state.view === "tools") calcSGPA();
+    }
+
+    // Wire top controls
+    document.getElementById("menuBtn").addEventListener("click", openMobileMenu);
+    document.getElementById("backdrop").addEventListener("click", closeMobileMenu);
+    document.getElementById("brandHome").addEventListener("click", () => goView("home"));
+    document.getElementById("notesQuickBtn").addEventListener("click", () => goView("tools"));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    initSearch();
+    render();
+  </script>
+</body>
+</html>
